@@ -28,6 +28,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const units = [];
 
+    // Track the currently selected NPS unit
+    let selectedUnitLayer = null;
+    
+    // Highlight a selected unit
+    function selectUnit(layer) {
+    
+        // Restore the previous unit's original styling
+        if (selectedUnitLayer) {
+            selectedUnitLayer.setStyle(
+                style_NPSBoundaries_2_0(selectedUnitLayer.feature)
+            );
+        }
+    
+        selectedUnitLayer = layer;
+    
+        // Apply a prominent outline to the selected unit
+        selectedUnitLayer.setStyle({
+            color: "#ffffff",
+            weight: 4,
+            opacity: 1
+        });
+    
+    }
+
 npsLayer.eachLayer(function (layer) {
 
     if (!layer.feature || !layer.getBounds().isValid()) {
@@ -51,6 +75,9 @@ npsLayer.eachLayer(function (layer) {
             matchedRegion =
                 region.feature.properties.Region || "";
         }
+        
+    layer.on("click", function () {
+    selectUnit(layer);
 
     });
 
@@ -317,20 +344,22 @@ npsLayer.eachLayer(function (layer) {
             item.append(title, detail);
 
             function zoomToUnit() {
-
+            
                 const bounds = u.layer.getBounds();
-
+            
                 if (bounds.isValid()) {
-
+            
+                    selectUnit(u.layer);
+            
                     map.fitBounds(bounds, {
                         padding: [30, 30],
                         maxZoom: 11
                     });
-
+            
                     u.layer.openPopup();
-
+            
                 }
-
+            
             }
 
             item.addEventListener("click", zoomToUnit);
