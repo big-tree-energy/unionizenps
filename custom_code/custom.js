@@ -404,9 +404,13 @@ npsLayer.eachLayer(function (layer) {
     map.on("moveend", updateDashboard);
 
     // Allow Leaflet to calculate its new dimensions
-    setTimeout(function () {
+    function resizeMap() {
         map.invalidateSize();
         updateDashboard();
-    }, 300);
+    }
+    
+    setTimeout(resizeMap, 300);
+    
+    window.addEventListener("resize", resizeMap);
 
 });
