@@ -28,19 +28,41 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const units = [];
 
-    npsLayer.eachLayer(function (layer) {
+npsLayer.eachLayer(function (layer) {
 
-        const p = layer.feature.properties;
+    if (!layer.feature || !layer.getBounds().isValid()) {
+        return;
+    }
 
-        units.push({
-            layer: layer,
-            name: p.UNIT_NAME || "Unnamed unit",
-            code: p.UNIT_CODE || "",
-            union: p.Union_Acro || "Not Unionized",
-            region: p.REGION || p.Region || ""
-        });
+    const p = layer.feature.properties;
+    const unitBounds = layer.getBounds();
+    const unitCenter = unitBounds.getCenter();
+
+    let matchedRegion = "";
+
+    regionLayer.eachLayer(function (region) {
+
+        if (
+            region.feature &&
+            region.feature.properties &&
+            region.getBounds().isValid() &&
+            region.getBounds().contains(unitCenter)
+        ) {
+            matchedRegion =
+                region.feature.properties.Region || "";
+        }
 
     });
+
+    units.push({
+        layer: layer,
+        name: p.UNIT_NAME || "Unnamed unit",
+        code: p.UNIT_CODE || "",
+        union: p.Union_Acro || "Not Unionized",
+        region: matchedRegion
+    });
+
+});
 
     console.log("NPS units loaded:", units.length);
 
@@ -72,8 +94,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const regions = [];
     
     regionLayer.eachLayer(function (layer) {
-        const region = layer.feature.properties.Region;
-    
+        const region =
+            layer.feature?.properties?.Region;
+            
         if (region) {
             regions.push(region);
         }
@@ -230,10 +253,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 !selectedRegion ||
                 u.region === selectedRegion;
 
+            const bounds = u.layer.getBounds();
+            
             const extentMatch =
-                map.getBounds().intersects(
-                    u.layer.getBounds()
-                );
+                bounds &&
+                bounds.isValid() &&
+                map.getBounds().isValid() &&
+                map.getBounds().intersects(bounds);
 
             return searchMatch &&
                    unionMatch &&
