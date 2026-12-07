@@ -1,142 +1,237 @@
-/* qgis2web custom JavaScript. Loaded after the generated map scripts. */
+
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Use the existing qgis2web NPS layer.
+    // ------------------------------------------------
+    // 1. CONNECT TO EXISTING QGIS2WEB MAP
+    // ------------------------------------------------
+
     const npsLayer = layer_NPSBoundaries_2;
 
     if (!npsLayer || typeof Chart === "undefined") {
-        console.error("NPS layer or Chart.js is unavailable.");
+        console.error("NPS layer or Chart.js not found.");
         return;
     }
 
-    // Build the dashboard.
-    const dashboard = document.createElement("div");
-    dashboard.id = "nps-dashboard";
-
-    dashboard.innerHTML = `
-        <div class="dash-header">
-            <h2>NPS Unit Explorer</h2>
-            <small>Explore union representation</small>
-        </div>
-
-        <div class="dash-body">
-
-            <input id="nps-search"
-                type="search"
-                placeholder="Search unit name or code...">
-
-            <select id="nps-union">
-                <option value="">All unions</option>
-            </select>
-
-            <select id="nps-region">
-                <option value="">All regions</option>
-            </select>
-
-            <div id="nps-count"></div>
-
-            <h3>Units by Union</h3>
-            <canvas id="union-chart"></canvas>
-
-            <h3>Matching NPS Units</h3>
-            <div id="nps-results"></div>
-
-        </div>
-    `;
-
-    document.getElementById("map").appendChild(dashboard);
-
     const search = document.getElementById("nps-search");
-    const unionFilter = document.getElementById("nps-union");
-    const regionFilter = document.getElementById("nps-region");
+    const regionSelect = document.getElementById("nps-region");
+    const unionSelect = document.getElementById("nps-union");
     const results = document.getElementById("nps-results");
-    const count = document.getElementById("nps-count");
 
-    // Collect actual NPS features.
+    const totalUnits = document.getElementById("total-units");
+    const unionizedUnits = document.getElementById("unionized-units");
+    const resultCount = document.getElementById("result-count");
+
+    // ------------------------------------------------
+    // 2. COLLECT NPS FEATURES
+    // ------------------------------------------------
+
     const units = [];
 
     npsLayer.eachLayer(function (layer) {
+
         const p = layer.feature.properties;
 
         units.push({
             layer: layer,
             name: p.UNIT_NAME || "Unnamed unit",
             code: p.UNIT_CODE || "",
-            union: p.Union_Acro || "Not listed",
+            union: p.Union_Acro || "Not Unionized",
             region: p.REGION || p.Region || ""
         });
+
     });
 
-    // Populate filters using actual data.
+    console.log("NPS units loaded:", units.length);
+
+    // ------------------------------------------------
+    // 3. POPULATE FILTERS
+    // ------------------------------------------------
+
     function populateFilter(element, values) {
+
         [...new Set(values.filter(Boolean))]
             .sort()
             .forEach(function (value) {
+
                 const option = document.createElement("option");
+
                 option.value = value;
                 option.textContent = value;
+
                 element.appendChild(option);
+
             });
     }
 
     populateFilter(
-        unionFilter,
+        unionSelect,
         units.map(u => u.union)
     );
 
-    populateFilter(
-        regionFilter,
-        units.map(u => u.region)
-    );
+    const regions = units
+        .map(u => u.region)
+        .filter(Boolean);
 
-    // Create chart.
-    const chart = new Chart(
+    populateFilter(regionSelect, regions);
+
+    if (regions.length === 0) {
+        regionSelect.disabled = true;
+        console.warn(
+            "No region attribute found. Add REGION to the NPS unit layer in QGIS."
+        );
+    }
+
+    // ------------------------------------------------
+    // 4. UNION COLORS
+    // ------------------------------------------------
+
+    const unionColors = {
+        "AFGE": "#efc354",
+        "IBEW": "#ee3f23",
+        "IBT": "#84d5d1",
+        "LIUNA": "#ff8f05",
+        "NAGE": "#e960f2",
+        "NFFE": "#4c47e3",
+        "NTEU": "#4f9e00",
+        "SEIU": "#b27ae9",
+        "Not Unionized": "#a4a1a0"
+    };
+
+    // ------------------------------------------------
+    // 5. CREATE CHARTS
+    // ------------------------------------------------
+
+    const unionChart = new Chart(
         document.getElementById("union-chart"),
         {
             type: "bar",
+
             data: {
                 labels: [],
                 datasets: [{
-                    label: "Number of NPS units",
-                    data: []
+                    label: "NPS Units",
+                    data: [],
+                    backgroundColor: [],
+                    borderRadius: 4
                 }]
             },
+
             options: {
                 responsive: true,
-                maintainAspectRatio: true,
+                maintainAspectRatio: false,
+
                 plugins: {
                     legend: { display: false }
                 },
+
                 scales: {
                     y: {
                         beginAtZero: true,
                         ticks: { precision: 0 }
+                    },
+                    x: {
+                        ticks: {
+                            autoSkip: false,
+                            maxRotation: 35,
+                            minRotation: 0
+                        }
                     }
+                },
+
+                onClick: function (event, elements) {
+
+                    if (!elements.length) return;
+
+                    const index = elements[0].index;
+                    const selectedUnion =
+                        this.data.labels[index];
+
+                    unionSelect.value =
+                        unionSelect.value === selectedUnion
+                            ? ""
+                            : selectedUnion;
+
+                    updateDashboard();
                 }
             }
         }
     );
 
-    function updateDashboard() {
+    const regionChart = new Chart(
+        document.getElementById("region-chart"),
+        {
+            type: "bar",
 
-        const query = search.value.toLowerCase();
-        const union = unionFilter.value;
-        const region = regionFilter.value;
+            data: {
+                labels: [],
+                datasets: [{
+                    label: "NPS Units",
+                    data: [],
+                    backgroundColor: "#508c87",
+                    borderRadius: 4
+                }]
+            },
 
-        const matches = units.filter(function (u) {
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: { display: false }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { precision: 0 }
+                    }
+                },
+
+                onClick: function (event, elements) {
+
+                    if (!elements.length) return;
+
+                    const index = elements[0].index;
+                    const selectedRegion =
+                        this.data.labels[index];
+
+                    regionSelect.value =
+                        regionSelect.value === selectedRegion
+                            ? ""
+                            : selectedRegion;
+
+                    updateDashboard();
+                }
+            }
+        }
+    );
+
+    // ------------------------------------------------
+    // 6. FILTER DATA
+    // ------------------------------------------------
+
+    function getFilteredUnits() {
+
+        const query = search.value.toLowerCase().trim();
+        const selectedUnion = unionSelect.value;
+        const selectedRegion = regionSelect.value;
+
+        return units.filter(function (u) {
 
             const searchMatch =
                 (u.name + " " + u.code)
-                .toLowerCase()
-                .includes(query);
+                    .toLowerCase()
+                    .includes(query);
 
             const unionMatch =
-                !union || u.union === union;
+                !selectedUnion ||
+                u.union === selectedUnion;
 
             const regionMatch =
-                !region || u.region === region;
+                !selectedRegion ||
+                u.region === selectedRegion;
 
-            const boundsMatch =
+            const extentMatch =
                 map.getBounds().intersects(
                     u.layer.getBounds()
                 );
@@ -144,62 +239,149 @@ document.addEventListener("DOMContentLoaded", function () {
             return searchMatch &&
                    unionMatch &&
                    regionMatch &&
-                   boundsMatch;
+                   extentMatch;
+
+        });
+    }
+
+    // ------------------------------------------------
+    // 7. UPDATE DASHBOARD
+    // ------------------------------------------------
+
+    function updateDashboard() {
+
+        const filtered = getFilteredUnits();
+
+        // Statistics
+        totalUnits.textContent = filtered.length;
+
+        const represented = filtered.filter(function (u) {
+            return u.union !== "Not Unionized";
         });
 
-        count.textContent =
-            matches.length + " matching units in map view";
+        unionizedUnits.textContent = represented.length;
 
-        // Build the result list safely.
+        resultCount.textContent =
+            filtered.length + " units in current map view";
+
+        // Results list
         results.replaceChildren();
 
-        matches.forEach(function (u) {
+        filtered.sort(function (a, b) {
+            return a.name.localeCompare(b.name);
+        });
+
+        filtered.forEach(function (u) {
 
             const item = document.createElement("div");
+
             item.className = "nps-result";
+            item.tabIndex = 0;
+            item.setAttribute("role", "button");
 
             const title = document.createElement("strong");
             title.textContent = u.name;
 
             const detail = document.createElement("small");
+
             detail.textContent =
-                u.code + " | " + u.union;
+                u.code + " | " +
+                u.union + " | " +
+                (u.region || "Region unavailable");
 
             item.append(title, detail);
 
-            item.addEventListener("click", function () {
+            function zoomToUnit() {
+
                 const bounds = u.layer.getBounds();
 
-                map.fitBounds(bounds, {
-                    maxZoom: 11
-                });
+                if (bounds.isValid()) {
 
-                u.layer.openPopup();
+                    map.fitBounds(bounds, {
+                        padding: [30, 30],
+                        maxZoom: 11
+                    });
+
+                    u.layer.openPopup();
+
+                }
+
+            }
+
+            item.addEventListener("click", zoomToUnit);
+
+            item.addEventListener("keydown", function (event) {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    zoomToUnit();
+                }
             });
 
             results.appendChild(item);
+
         });
 
-        // Update chart from matching units.
-        const counts = {};
+        // Count units by union
+        const unionCounts = {};
 
-        matches.forEach(function (u) {
-            counts[u.union] = (counts[u.union] || 0) + 1;
+        filtered.forEach(function (u) {
+
+            unionCounts[u.union] =
+                (unionCounts[u.union] || 0) + 1;
+
         });
 
-        chart.data.labels = Object.keys(counts);
-        chart.data.datasets[0].data =
-            Object.values(counts);
+        unionChart.data.labels =
+            Object.keys(unionCounts);
 
-        chart.update();
+        unionChart.data.datasets[0].data =
+            Object.values(unionCounts);
+
+        unionChart.data.datasets[0].backgroundColor =
+            Object.keys(unionCounts).map(
+                name => unionColors[name] || "#999999"
+            );
+
+        unionChart.update();
+
+        // Count units by region
+        const regionCounts = {};
+
+        filtered.forEach(function (u) {
+
+            const region = u.region || "Region unavailable";
+
+            regionCounts[region] =
+                (regionCounts[region] || 0) + 1;
+
+        });
+
+        regionChart.data.labels =
+            Object.keys(regionCounts);
+
+        regionChart.data.datasets[0].data =
+            Object.values(regionCounts);
+
+        regionChart.update();
+
     }
 
+    // ------------------------------------------------
+    // 8. CONNECT FILTERS AND MAP
+    // ------------------------------------------------
+
     search.addEventListener("input", updateDashboard);
-    unionFilter.addEventListener("change", updateDashboard);
-    regionFilter.addEventListener("change", updateDashboard);
+
+    unionSelect.addEventListener("change", updateDashboard);
+
+    regionSelect.addEventListener("change", updateDashboard);
 
     map.on("moveend", updateDashboard);
 
-    updateDashboard();
+    // Allow Leaflet to calculate its new dimensions
+    setTimeout(function () {
+        map.invalidateSize();
+        updateDashboard();
+    }, 300);
 
 });
