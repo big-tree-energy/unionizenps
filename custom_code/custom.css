@@ -1,1 +1,95 @@
 /* qgis2web custom CSS. Loaded after the generated map styles. */
+/* Interactive NPS application layout */
+
+#map {
+    width: 100% !important;
+    height: 760px !important;
+}
+
+#nps-dashboard {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+    width: 340px;
+    max-height: calc(100% - 30px);
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 14px rgba(0,0,0,.2);
+    font-family: Arial, sans-serif;
+    color: #26383d;
+}
+
+#nps-dashboard .dash-header {
+    background: #193f46;
+    color: white;
+    padding: 16px;
+    border-radius: 10px 10px 0 0;
+}
+
+#nps-dashboard h2 {
+    font-size: 19px;
+    margin: 0 0 5px;
+}
+
+#nps-dashboard h3 {
+    font-size: 14px;
+    margin: 15px 0 8px;
+}
+
+#nps-dashboard .dash-body {
+    padding: 14px;
+}
+
+#nps-dashboard input,
+#nps-dashboard select {
+    width: 100%;
+    padding: 9px;
+    margin-bottom: 9px;
+    border: 1px solid #d1d9da;
+    border-radius: 5px;
+    box-sizing: border-box;
+    background: white;
+}
+
+#nps-results {
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.nps-result {
+    padding: 10px;
+    border-bottom: 1px solid #e4e9e9;
+    cursor: pointer;
+}
+
+.nps-result:hover {
+    background: #edf4f2;
+}
+
+.nps-result strong {
+    display: block;
+    font-size: 13px;
+}
+
+.nps-result small {
+    color: #657579;
+}
+
+#nps-dashboard canvas {
+    max-height: 210px;
+}
+
+#nps-count {
+    font-size: 13px;
+    color: #647478;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 700px) {
+    #nps-dashboard {
+        width: 270px;
+        max-height: 55%;
+    }
+}
