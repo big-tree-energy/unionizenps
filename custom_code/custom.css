@@ -186,3 +186,49 @@ html, body {
         height: 160px;
     }
 }
+
+/* Make the application fill the entire browser window */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Main split-screen layout */
+#app-shell {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Left sidebar */
+#nps-sidebar {
+    flex: 0 0 300px;
+    width: 300px;
+    height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* Map fills all remaining space */
+#map {
+    flex: 1 1 0;
+    width: 0 !important;
+    height: 100% !important;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* Make sure Leaflet fills its map container */
+.leaflet-container {
+    width: 100%;
+    height: 100%;
+}
