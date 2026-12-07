@@ -1,95 +1,188 @@
-/* qgis2web custom CSS. Loaded after the generated map styles. */
-/* Interactive NPS application layout */
 
-#map {
-    width: 100% !important;
-    height: 760px !important;
-}
-
-#nps-dashboard {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    z-index: 1000;
-    width: 340px;
-    max-height: calc(100% - 30px);
-    overflow-y: auto;
-    background: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0 2px 14px rgba(0,0,0,.2);
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
     font-family: Arial, sans-serif;
-    color: #26383d;
 }
 
-#nps-dashboard .dash-header {
+#app-shell {
+    display: flex;
+    width: 100%;
+    height: 800px;
+    min-height: 500px;
+    overflow: hidden;
+    background: #f5f7f6;
+}
+
+/* Sidebar */
+
+#nps-sidebar {
+    width: 370px;
+    min-width: 320px;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-right: 1px solid #d8e0df;
+    z-index: 1000;
+}
+
+.sidebar-header {
+    padding: 20px;
     background: #193f46;
     color: white;
+}
+
+.sidebar-header h1 {
+    margin: 0 0 7px;
+    font-size: 21px;
+}
+
+.sidebar-header p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #d8e8e5;
+}
+
+.sidebar-content {
     padding: 16px;
-    border-radius: 10px 10px 0 0;
-}
-
-#nps-dashboard h2 {
-    font-size: 19px;
-    margin: 0 0 5px;
-}
-
-#nps-dashboard h3 {
-    font-size: 14px;
-    margin: 15px 0 8px;
-}
-
-#nps-dashboard .dash-body {
-    padding: 14px;
-}
-
-#nps-dashboard input,
-#nps-dashboard select {
-    width: 100%;
-    padding: 9px;
-    margin-bottom: 9px;
-    border: 1px solid #d1d9da;
-    border-radius: 5px;
-    box-sizing: border-box;
-    background: white;
-}
-
-#nps-results {
-    max-height: 260px;
     overflow-y: auto;
+    flex: 1;
+}
+
+.sidebar-content label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 12px 0 5px;
+}
+
+.sidebar-content input,
+.sidebar-content select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d4dddd;
+    border-radius: 5px;
+    background: white;
+    box-sizing: border-box;
+}
+
+.sidebar-content h2 {
+    font-size: 15px;
+    margin: 22px 0 10px;
+    color: #29494d;
+}
+
+/* Statistics */
+
+.statistics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.stat-card {
+    background: #eef3f1;
+    border-radius: 7px;
+    padding: 13px;
+}
+
+.stat-card span {
+    display: block;
+    font-size: 11px;
+    color: #637477;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 25px;
+    margin-top: 5px;
+    color: #193f46;
+}
+
+/* Charts */
+
+.chart-container {
+    position: relative;
+    height: 210px;
+    width: 100%;
+}
+
+/* Results */
+
+.results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.results-header h2 {
+    margin-bottom: 10px;
+}
+
+#result-count {
+    font-size: 11px;
+    color: #697b7e;
 }
 
 .nps-result {
-    padding: 10px;
-    border-bottom: 1px solid #e4e9e9;
+    padding: 12px;
+    border-bottom: 1px solid #e4e9e8;
     cursor: pointer;
 }
 
-.nps-result:hover {
-    background: #edf4f2;
+.nps-result:hover,
+.nps-result:focus {
+    background: #edf4f1;
+    outline: none;
 }
 
 .nps-result strong {
     display: block;
     font-size: 13px;
+    color: #193f46;
 }
 
 .nps-result small {
-    color: #657579;
+    display: block;
+    font-size: 11px;
+    margin-top: 5px;
+    color: #68797b;
 }
 
-#nps-dashboard canvas {
-    max-height: 210px;
+/* Map */
+
+#map {
+    flex: 1;
+    min-width: 0;
+    height: 100% !important;
+    width: auto !important;
 }
 
-#nps-count {
-    font-size: 13px;
-    color: #647478;
-    margin-bottom: 8px;
-}
+/* Mobile */
 
 @media (max-width: 700px) {
-    #nps-dashboard {
-        width: 270px;
-        max-height: 55%;
+    #app-shell {
+        height: 850px;
+        flex-direction: column-reverse;
+    }
+
+    #map {
+        flex: 1;
+        min-height: 350px;
+    }
+
+    #nps-sidebar {
+        width: 100%;
+        min-width: 0;
+        height: 45%;
+        flex-shrink: 0;
+    }
+
+    .chart-container {
+        height: 160px;
     }
 }
