@@ -21,9 +21,71 @@
         </style>
         <title></title>
     </head>
-    <body>
-        <div id="map">
-        </div>
+
+<body>
+    <div id="app-shell">
+
+        <aside id="nps-sidebar">
+
+            <div class="sidebar-header">
+                <h1>NPS Unit Explorer</h1>
+                <p>Explore union representation across the National Park Service</p>
+            </div>
+
+            <div class="sidebar-content">
+
+                <input
+                    id="nps-search"
+                    type="search"
+                    placeholder="Search NPS units..."
+                >
+
+                <label for="nps-region">NPS Region</label>
+                <select id="nps-region">
+                    <option value="">All Regions</option>
+                </select>
+
+                <label for="nps-union">Union Affiliation</label>
+                <select id="nps-union">
+                    <option value="">All Affiliations</option>
+                </select>
+
+                <div class="statistics">
+                    <div class="stat-card">
+                        <span>Total Units</span>
+                        <strong id="total-units">0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Unionized Units</span>
+                        <strong id="unionized-units">0</strong>
+                    </div>
+                </div>
+
+                <h2>Units by Union</h2>
+                <div class="chart-container">
+                    <canvas id="union-chart"></canvas>
+                </div>
+
+                <h2>Units by Region</h2>
+                <div class="chart-container">
+                    <canvas id="region-chart"></canvas>
+                </div>
+
+                <div class="results-header">
+                    <h2>NPS Units</h2>
+                    <span id="result-count">0 results</span>
+                </div>
+
+                <div id="nps-results"></div>
+
+            </div>
+        </aside>
+
+        <div id="map"></div>
+
+    </div>
+</body>
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
         <script src="js/L.Control.Layers.Tree.min.js"></script>
