@@ -711,21 +711,55 @@
                 }
         });
         setBounds();
-        var i = 0;
-        layer_NPSBoundaries_2.eachLayer(function(layer) {
-            var context = {
-                feature: layer.feature,
-                variables: {}
-            };
-            layer.bindTooltip((layer.feature.properties['UNIT_CODE'] !== null?String('<div style="color: #323232; font-size: 8pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['UNIT_CODE']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_NPSBoundaries_2'});
-            labels.push(layer);
-            totalMarkers += 1;
-              layer.added = true;
-              addLabel(layer, i);
-              i++;
-        });
+
+		var i = 0;
+		
+		layer_NPSBoundaries_2.eachLayer(function(layer) {
+		
+		    // Skip features without valid polygon geometry
+		    if (
+		        !layer.feature ||
+		        !layer.feature.geometry ||
+		        !layer.feature.geometry.coordinates ||
+		        layer.feature.geometry.coordinates.length === 0 ||
+		        !layer.getBounds ||
+		        !layer.getBounds().isValid()
+		    ) {
+		        return;
+		    }
+		
+		    var context = {
+		        feature: layer.feature,
+		        variables: {}
+		    };
+		
+		    layer.bindTooltip(
+		        (
+		            layer.feature.properties['UNIT_CODE'] !== null
+		                ? String(
+		                    '<div style="color: #323232; font-size: 8pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' +
+		                    layer.feature.properties['UNIT_CODE']
+		                ).replace(/\\n/g, '<br>') + '</div>'
+		                : ''
+		        ),
+		        {
+		            permanent: true,
+		            offset: [-0, -16],
+		            className: 'css_NPSBoundaries_2'
+		        }
+		    );
+		
+		    labels.push(layer);
+		    totalMarkers += 1;
+		
+		    layer.added = true;
+		    addLabel(layer, i);
+		    i++;
+		
+		});
+
                 if (map.hasLayer(layer_NPSBoundaries_2)) {
-                    if (map.getZoom() <= 4 && map.getZoom() >= 19) {
+                    if (map.getZoom() <= 4 || map.getZoom() >= 19) {
                         layer_NPSBoundaries_2.eachLayer(function (layer) {
                             layer.openTooltip();
                         });
