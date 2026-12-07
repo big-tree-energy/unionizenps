@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // ------------------------------------------------
 
     const npsLayer = layer_NPSBoundaries_2;
+    const regionLayer = layer_NPSRegionalBoundaries_1;
 
     if (!npsLayer || typeof Chart === "undefined") {
         console.error("NPS layer or Chart.js not found.");
