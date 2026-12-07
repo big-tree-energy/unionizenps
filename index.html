@@ -10,11 +10,12 @@
         <link rel="stylesheet" href="css/L.Control.Layers.Tree.css">
         <link rel="stylesheet" href="css/qgis2web.css">
         <link rel="stylesheet" href="css/fontawesome-all.min.css">
-        <link rel="stylesheet" href="css/leaflet-search.css">
+        <link rel="stylesheet" href="css/maplibre-gl.css">
         <link rel="stylesheet" href="css/leaflet.photon.css">
+        <link rel="stylesheet" href="./custom_code/custom.css">
         <style>
         #map {
-            width: 1397px;
+            width: 1840px;
             height: 846px;
         }
         </style>
@@ -34,9 +35,11 @@
         <script src="js/labelgun.min.js"></script>
         <script src="js/labels.js"></script>
         <script src="js/leaflet.photon.js"></script>
-        <script src="js/leaflet-search.js"></script>
+        <script src="js/maplibre-gl.js"></script>
+        <script src="js/leaflet-maplibre-gl.js"></script>
         <script src="data/NPSRegionalBoundaries_1.js"></script>
         <script src="data/NPSBoundaries_2.js"></script>
+        <script src="data/NPSRegionOffices_3.js"></script>
         <script>
         var highlightLayer;
         function highlightFeature(e) {
@@ -45,7 +48,7 @@
         }
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[14.780927155217716,-178.51091153280186],[68.95546172837487,-43.79730573802815]]);
+        }).fitBounds([[30.361805930977383,-128.48987633499428],[44.342268077882444,-89.98198142829077]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -129,16 +132,9 @@
         }
         map.createPane('pane_OSMStandard_0');
         map.getPane('pane_OSMStandard_0').style.zIndex = 400;
-        var layer_OSMStandard_0 = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            pane: 'pane_OSMStandard_0',
-            opacity: 1.0,
-            attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, CC-BY-SA</a>',
-            minZoom: 1,
-            maxZoom: 28,
-            minNativeZoom: 0,
-            maxNativeZoom: 19
+        var layer_OSMStandard_0 = new L.maplibreGL({
+            style: 'https://tiles.openfreemap.org/styles/liberty',
         });
-        layer_OSMStandard_0;
         map.addLayer(layer_OSMStandard_0);
         function pop_NPSRegionalBoundaries_1(feature, layer) {
             layer.on({
@@ -155,8 +151,7 @@
             });
             var popupContent = '<table>\
                     <tr>\
-                        <th scope="row">Region</th>\
-                        <td>' + (feature.properties['Region'] !== null ? autolinker.link(String(feature.properties['Region']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2"><strong>Region</strong><br />' + (feature.properties['Region'] !== null ? autolinker.link(String(feature.properties['Region']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
                         <th scope="row">Bus Code</th>\
@@ -173,6 +168,9 @@
                     <tr>\
                         <th scope="row">Union Email</th>\
                         <td>' + (feature.properties['Email'] !== null ? autolinker.link(String(feature.properties['Email']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Reg_Office'] !== null ? autolinker.link(String(feature.properties['Reg_Office']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -306,12 +304,7 @@
             });
             var popupContent = '<table>\
                     <tr>\
-                        <th scope="row">Unit Code</th>\
-                        <td>' + (feature.properties['UNIT_CODE'] !== null ? autolinker.link(String(feature.properties['UNIT_CODE']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Unit Name</th>\
-                        <td>' + (feature.properties['UNIT_NAME'] !== null ? autolinker.link(String(feature.properties['UNIT_NAME']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2"><strong>Unit Name</strong><br />' + (feature.properties['UNIT_NAME'] !== null ? autolinker.link(String(feature.properties['UNIT_NAME']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
                         <th scope="row">Bus Code</th>\
@@ -328,6 +321,9 @@
                     <tr>\
                         <th scope="row">Union Email</th>\
                         <td>' + (feature.properties['Email'] !== null ? autolinker.link(String(feature.properties['Email']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Notes'] !== null ? autolinker.link(String(feature.properties['Notes']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -490,7 +486,141 @@
         });
         bounds_group.addLayer(layer_NPSBoundaries_2);
         map.addLayer(layer_NPSBoundaries_2);
+        function pop_NPSRegionOffices_3(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">Bus Code</th>\
+                        <td>' + (feature.properties['Bus_Code'] !== null ? autolinker.link(String(feature.properties['Bus_Code']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Union Acronym</th>\
+                        <td>' + (feature.properties['Union_Acro'] !== null ? autolinker.link(String(feature.properties['Union_Acro']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Local Number</th>\
+                        <td>' + (feature.properties['Local_Num'] !== null ? autolinker.link(String(feature.properties['Local_Num']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Email</th>\
+                        <td>' + (feature.properties['Email'] !== null ? autolinker.link(String(feature.properties['Email']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Notes</th>\
+                        <td>' + (feature.properties['Notes'] !== null ? autolinker.link(String(feature.properties['Notes']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2"><strong>Name</strong><br />' + (feature.properties['Name'] !== null ? autolinker.link(String(feature.properties['Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_NPSRegionOffices_3_0(feature) {
+            switch(String(feature.properties['Union_Acro'])) {
+                case 'AFGE':
+                    return {
+                pane: 'pane_NPSRegionOffices_3',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(239,195,84,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'NFFE':
+                    return {
+                pane: 'pane_NPSRegionOffices_3',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(76,71,227,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'NTEU':
+                    return {
+                pane: 'pane_NPSRegionOffices_3',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(79,158,0,1.0)',
+                interactive: true,
+            }
+                    break;
+                default:
+                    return {
+                pane: 'pane_NPSRegionOffices_3',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(164,161,160,1.0)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_NPSRegionOffices_3');
+        map.getPane('pane_NPSRegionOffices_3').style.zIndex = 403;
+        map.getPane('pane_NPSRegionOffices_3').style['mix-blend-mode'] = 'normal';
+        var layer_NPSRegionOffices_3 = new L.geoJson(json_NPSRegionOffices_3, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_NPSRegionOffices_3',
+            layerName: 'layer_NPSRegionOffices_3',
+            pane: 'pane_NPSRegionOffices_3',
+            onEachFeature: pop_NPSRegionOffices_3,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.circleMarker(latlng, style_NPSRegionOffices_3_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_NPSRegionOffices_3);
+        map.addLayer(layer_NPSRegionOffices_3);
         var overlaysTree = [
+            {label: 'NPS Region Offices<br /><table><tr><td style="text-align: center;"><img src="legend/NPSRegionOffices_3_AFGE0.png" /></td><td>AFGE</td></tr><tr><td style="text-align: center;"><img src="legend/NPSRegionOffices_3_NFFE1.png" /></td><td>NFFE</td></tr><tr><td style="text-align: center;"><img src="legend/NPSRegionOffices_3_NTEU2.png" /></td><td>NTEU</td></tr><tr><td style="text-align: center;"><img src="legend/NPSRegionOffices_3_3.png" /></td><td></td></tr></table>', layer: layer_NPSRegionOffices_3},
             {label: 'NPS Boundaries<br /><table><tr><td style="text-align: center;"><img src="legend/NPSBoundaries_2_AFGE0.png" /></td><td>AFGE</td></tr><tr><td style="text-align: center;"><img src="legend/NPSBoundaries_2_IBEW1.png" /></td><td>IBEW</td></tr><tr><td style="text-align: center;"><img src="legend/NPSBoundaries_2_IBT2.png" /></td><td>IBT</td></tr><tr><td style="text-align: center;"><img src="legend/NPSBoundaries_2_LIUNA3.png" /></td><td>LIUNA</td></tr><tr><td style="text-align: center;"><img src="legend/NPSBoundaries_2_NAGE4.png" /></td><td>NAGE</td></tr><tr><td style="text-align: center;"><img src="legend/NPSBoundaries_2_NFFE5.png" /></td><td>NFFE</td></tr><tr><td style="text-align: center;"><img src="legend/NPSBoundaries_2_NTEU6.png" /></td><td>NTEU</td></tr><tr><td style="text-align: center;"><img src="legend/NPSBoundaries_2_SEIU7.png" /></td><td>SEIU</td></tr><tr><td style="text-align: center;"><img src="legend/NPSBoundaries_2_NotUnionized8.png" /></td><td>Not Unionized</td></tr></table>', layer: layer_NPSBoundaries_2},
             {label: 'NPS Regional Boundaries<br /><table><tr><td style="text-align: center;"><img src="legend/NPSRegionalBoundaries_1_Alaska0.png" /></td><td>Alaska</td></tr><tr><td style="text-align: center;"><img src="legend/NPSRegionalBoundaries_1_Intermountain1.png" /></td><td>Intermountain</td></tr><tr><td style="text-align: center;"><img src="legend/NPSRegionalBoundaries_1_Midwest2.png" /></td><td>Midwest</td></tr><tr><td style="text-align: center;"><img src="legend/NPSRegionalBoundaries_1_NationalCapital3.png" /></td><td>National Capital</td></tr><tr><td style="text-align: center;"><img src="legend/NPSRegionalBoundaries_1_Northeast4.png" /></td><td>Northeast</td></tr><tr><td style="text-align: center;"><img src="legend/NPSRegionalBoundaries_1_PacificWest5.png" /></td><td>Pacific West</td></tr><tr><td style="text-align: center;"><img src="legend/NPSRegionalBoundaries_1_Southeast6.png" /></td><td>Southeast</td></tr></table>', layer: layer_NPSRegionalBoundaries_1},
             {label: "OSM Standard", layer: layer_OSMStandard_0, radioGroup: 'bm' },]
@@ -525,7 +655,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['UNIT_CODE'] !== null?String('<div style="color: #323232; font-size: 8pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['UNIT_CODE']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_NPSBoundaries_2'});
+            layer.bindTooltip((layer.feature.properties['UNIT_CODE'] !== null?String('<div style="color: #323232; font-size: 8pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['UNIT_CODE']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_NPSBoundaries_2'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -543,16 +673,6 @@
                         });
                     }
                 }
-        map.addControl(new L.Control.Search({
-            layer: layer_NPSBoundaries_2,
-            initial: false,
-            hideMarkerOnCollapse: true,
-            propertyName: 'UNIT_CODE'}));
-        if (typeof url === 'undefined') {
-            document.getElementsByClassName('search-button')[0].className += ' fa fa-binoculars';
-        } else {
-            document.getElementsByClassName('search-button')[1].className += ' fa fa-binoculars';
-        }
         resetLabels([layer_NPSBoundaries_2]);
         map.on("zoomend", function(){
             resetLabels([layer_NPSBoundaries_2]);
@@ -564,5 +684,6 @@
             resetLabels([layer_NPSBoundaries_2]);
         });
         </script>
+        <script src="./custom_code/custom.js"></script>
     </body>
 </html>
