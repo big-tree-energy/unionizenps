@@ -68,19 +68,17 @@ document.addEventListener("DOMContentLoaded", function () {
         units.map(u => u.union)
     );
 
-    const regions = units
-        .map(u => u.region)
-        .filter(Boolean);
-
+    const regions = [];
+    
+    regionLayer.eachLayer(function (layer) {
+        const region = layer.feature.properties.Region;
+    
+        if (region) {
+            regions.push(region);
+        }
+    });
+    
     populateFilter(regionSelect, regions);
-
-    if (regions.length === 0) {
-        regionSelect.disabled = true;
-        console.warn(
-            "No region attribute found. Add REGION to the NPS unit layer in QGIS."
-        );
-    }
-
     // ------------------------------------------------
     // 4. UNION COLORS
     // ------------------------------------------------
