@@ -558,26 +558,6 @@ function updateSuggestions() {
                 });
             }
 
-                        // Restore matching units
-            else if (matches) {
-                u.layer.setStyle(
-                    style_NPSBoundaries_2_0(u.layer.feature)
-                );
-            }
-
-            // Strongly fade nonmatching units
-            else {
-                u.layer.setStyle({
-                    opacity: 0.08,
-                    fillOpacity: 0.02,
-                    weight: 0.5
-                });
-            }
-
-        });
-    }
-
-
     // ------------------------------------------------
     // 8. CONNECT FILTERS AND MAP
     // ------------------------------------------------
