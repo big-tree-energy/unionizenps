@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const unitBounds = layer.getBounds();
         const unitCenter = unitBounds.getCenter();
 
-        const matchedRegion = p.Region || "";
+        const matchedRegion = p.REGION || "";
 
         // Highlight units clicked directly on the map
         layer.on("click", function () {
@@ -113,13 +113,25 @@ document.addEventListener("DOMContentLoaded", function () {
         units.map(u => u.union)
     );
 
-    populateFilter(regionSelect, units.map(u => u.region));
+    populateFilter(
+        regionSelect,
+        units.map(u => regionNames[u.region] || u.region)
+    );
     
-    populateFilter(regionSelect, units.map(u => u.region));
     // ------------------------------------------------
     // 4. UNION COLORS
     // ------------------------------------------------
 
+    const regionNames = {
+        "AKR": "Alaska",
+        "IMR": "Intermountain",
+        "MWR": "Midwest",
+        "NER": "Northeast",
+        "PWR": "Pacific West",
+        "SER": "Southeast",
+        "WASO": "National Capital"
+    };
+    
     const unionColors = {
         "AFGE": "#efc354",
         "IBEW": "#ee3f23",
