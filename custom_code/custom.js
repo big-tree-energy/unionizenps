@@ -535,6 +535,8 @@ function updateSuggestions() {
                 searchMatch && unionMatch && regionMatch;
 
             // Restore original styling when no filters are active
+
+            // Keep selected unit highlighted
             if (u.layer === selectedUnitLayer) {
                 u.layer.setStyle({
                     color: "#ffffff",
@@ -543,16 +545,19 @@ function updateSuggestions() {
                     fillOpacity: 0.85
                 });
             } else if (!filtersActive || matches) {
+                // Restore original styling for matching units
                 u.layer.setStyle(
                     style_NPSBoundaries_2_0(u.layer.feature)
                 );
             } else {
+                // Fade nonmatching units
                 u.layer.setStyle({
                     opacity: 0.08,
                     fillOpacity: 0.02,
                     weight: 0.5
                 });
             }
+
                         // Restore matching units
             else if (matches) {
                 u.layer.setStyle(
