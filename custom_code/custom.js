@@ -87,6 +87,16 @@ document.addEventListener("DOMContentLoaded", function () {
     console.log("NPS units loaded:", units.length);
     console.log("NPS unit attributes:", units[0]?.layer.feature.properties);
 
+    
+    const regionNames = {
+        "AKR": "Alaska",
+        "IMR": "Intermountain",
+        "MWR": "Midwest",
+        "NER": "Northeast",
+        "PWR": "Pacific West",
+        "SER": "Southeast",
+        "WASO": "National Capital"
+    };
 
     // ------------------------------------------------
     // 3. POPULATE FILTERS
@@ -121,16 +131,6 @@ document.addEventListener("DOMContentLoaded", function () {
     // ------------------------------------------------
     // 4. UNION COLORS
     // ------------------------------------------------
-
-    const regionNames = {
-        "AKR": "Alaska",
-        "IMR": "Intermountain",
-        "MWR": "Midwest",
-        "NER": "Northeast",
-        "PWR": "Pacific West",
-        "SER": "Southeast",
-        "WASO": "National Capital"
-    };
     
     const unionColors = {
         "AFGE": "#efc354",
@@ -276,7 +276,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const regionMatch =
                 !selectedRegion ||
-                u.region === selectedRegion;
+                (regionNames[u.region] || u.region) === selectedRegion;
 
             const bounds = u.layer.getBounds();
             
