@@ -307,6 +307,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function updateDashboard() {
 
         const filtered = getFilteredUnits();
+        updateMapStyles();
 
         // Statistics
         totalUnits.textContent = filtered.length;
@@ -423,6 +424,54 @@ document.addEventListener("DOMContentLoaded", function () {
         regionChart.update();
 
     }
+
+    
+    // ------------------------------------------------
+    // DIM UNMATCHED NPS UNITS
+    // ------------------------------------------------
+
+    function updateMapStyles() {
+
+        const query = search.value.toLowerCase().trim();
+        const selectedUnion = unionSelect.value;
+        const selectedRegion = regionSelect.value;
+
+        units.forEach(function (u) {
+
+            const searchMatch =
+                (u.name + " " + u.code)
+                    .toLowerCase()
+                    .includes(query);
+
+            const unionMatch =
+                !selectedUnion ||
+                u.union === selectedUnion;
+
+            const regionMatch =
+                !selectedRegion ||
+                u.region === selectedRegion;
+
+            const matches =
+                searchMatch && unionMatch && regionMatch;
+
+            if (u.layer === selectedUnitLayer) {
+                return;
+            }
+
+            if (matches) {
+                u.layer.setStyle(
+                    style_NPSBoundaries_2_0(u.layer.feature)
+                );
+            } else {
+                u.layer.setStyle({
+                    opacity: 0.15,
+                    fillOpacity: 0.05
+                });
+            }
+
+        });
+    }
+
 
     // ------------------------------------------------
     // 8. CONNECT FILTERS AND MAP
