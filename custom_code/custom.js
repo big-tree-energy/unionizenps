@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     populateFilter(regionSelect, units.map(u => u.region));
     
-    populateFilter(regionSelect, regions);
+    populateFilter(regionSelect, units.map(u => u.region));
     // ------------------------------------------------
     // 4. UNION COLORS
     // ------------------------------------------------
