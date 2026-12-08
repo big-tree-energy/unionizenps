@@ -85,6 +85,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     console.log("NPS units loaded:", units.length);
+    console.log("NPS unit attributes:", units[0]?.layer.feature.properties);
 
 
     // ------------------------------------------------
