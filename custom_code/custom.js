@@ -19,11 +19,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const unionSelect = document.getElementById("nps-union");
     const results = document.getElementById("nps-results");
     const suggestions =
-    document.getElementById("nps-suggestions");
+        document.getElementById("nps-suggestions");
 
     const totalUnits = document.getElementById("total-units");
     const unionizedUnits = document.getElementById("unionized-units");
     const resultCount = document.getElementById("result-count");
+    const unionizedPercentage =
+        document.getElementById("unionized-percentage");
 
 
     // ------------------------------------------------
@@ -314,12 +316,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Statistics
         totalUnits.textContent = filtered.length;
-
+        
         const represented = filtered.filter(function (u) {
             return u.union !== "Not Unionized";
         });
-
+        
         unionizedUnits.textContent = represented.length;
+        
+        // Calculate percentage of units that are unionized
+        const percentage = filtered.length > 0
+            ? (represented.length / filtered.length) * 100
+            : 0;
+        
+        unionizedPercentage.textContent =
+            percentage.toFixed(1) + "%";
 
         resultCount.textContent =
             filtered.length + " units in current map view";
