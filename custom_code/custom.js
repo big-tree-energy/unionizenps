@@ -67,22 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const unitBounds = layer.getBounds();
         const unitCenter = unitBounds.getCenter();
 
-        let matchedRegion = "";
-
-        // Find which NPS region contains this unit
-        regionLayer.eachLayer(function (region) {
-
-            if (
-                region.feature &&
-                region.feature.properties &&
-                region.getBounds().isValid() &&
-                region.getBounds().contains(unitCenter)
-            ) {
-                matchedRegion =
-                    region.feature.properties.Region || "";
-            }
-
-        });
+        const matchedRegion = p.Region || "";
 
         // Highlight units clicked directly on the map
         layer.on("click", function () {
@@ -127,16 +112,7 @@ document.addEventListener("DOMContentLoaded", function () {
         units.map(u => u.union)
     );
 
-    const regions = [];
-    
-    regionLayer.eachLayer(function (layer) {
-        const region =
-            layer.feature?.properties?.Region;
-            
-        if (region) {
-            regions.push(region);
-        }
-    });
+    populateFilter(regionSelect, units.map(u => u.region));
     
     populateFilter(regionSelect, regions);
     // ------------------------------------------------
