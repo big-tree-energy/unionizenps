@@ -252,3 +252,37 @@ body {
 #nps-home-button:hover {
     background-color: #3d706c;
 }
+
+/* Search autocomplete */
+
+#nps-suggestions {
+    position: relative;
+    z-index: 2000;
+}
+
+.nps-suggestion {
+    padding: 10px;
+    border-bottom: 1px solid #e4e9e8;
+    cursor: pointer;
+    background: white;
+    font-size: 13px;
+}
+
+.nps-suggestion:hover,
+.nps-suggestion:focus {
+    background: #edf4f1;
+    outline: none;
+}
+
+.nps-suggestion small {
+    display: block;
+    margin-top: 4px;
+    color: #68797b;
+    font-size: 11px;
+}
+
+.nps-suggestion-empty {
+    padding: 10px;
+    color: #68797b;
+    font-size: 12px;
+}
