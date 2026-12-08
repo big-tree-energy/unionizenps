@@ -430,11 +430,17 @@ document.addEventListener("DOMContentLoaded", function () {
     // DIM UNMATCHED NPS UNITS
     // ------------------------------------------------
 
+
     function updateMapStyles() {
 
         const query = search.value.toLowerCase().trim();
         const selectedUnion = unionSelect.value;
         const selectedRegion = regionSelect.value;
+
+        const filtersActive =
+            query !== "" ||
+            selectedUnion !== "" ||
+            selectedRegion !== "";
 
         units.forEach(function (u) {
 
@@ -454,18 +460,36 @@ document.addEventListener("DOMContentLoaded", function () {
             const matches =
                 searchMatch && unionMatch && regionMatch;
 
-            if (u.layer === selectedUnitLayer) {
-                return;
-            }
-
-            if (matches) {
+            // Restore original styling when no filters are active
+            if (!filtersActive) {
                 u.layer.setStyle(
                     style_NPSBoundaries_2_0(u.layer.feature)
                 );
-            } else {
+            }
+
+            // Keep the selected unit highlighted
+            else if (u.layer === selectedUnitLayer) {
                 u.layer.setStyle({
-                    opacity: 0.15,
-                    fillOpacity: 0.05
+                    color: "#ffffff",
+                    weight: 4,
+                    opacity: 1,
+                    fillOpacity: 0.85
+                });
+            }
+
+            // Restore matching units
+            else if (matches) {
+                u.layer.setStyle(
+                    style_NPSBoundaries_2_0(u.layer.feature)
+                );
+            }
+
+            // Strongly fade nonmatching units
+            else {
+                u.layer.setStyle({
+                    opacity: 0.08,
+                    fillOpacity: 0.02,
+                    weight: 0.5
                 });
             }
 
