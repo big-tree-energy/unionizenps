@@ -39,14 +39,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Highlight a selected unit
     function selectUnit(layer) {
-
-        // Restore the previous unit's original styling
-        if (selectedUnitLayer) {
-            selectedUnitLayer.setStyle(
-                style_NPSBoundaries_2_0(selectedUnitLayer.feature)
-            );
-        }
-
+        selectedUnitLayer = layer;
+        updateMapStyles();
+    }
         selectedUnitLayer = layer;
 
         // Apply a prominent outline to the selected unit
@@ -550,23 +545,25 @@ function updateSuggestions() {
                 searchMatch && unionMatch && regionMatch;
 
             // Restore original styling when no filters are active
-            if (!filtersActive) {
-                u.layer.setStyle(
-                    style_NPSBoundaries_2_0(u.layer.feature)
-                );
-            }
-
-            // Keep the selected unit highlighted
-            else if (u.layer === selectedUnitLayer) {
+            if (u.layer === selectedUnitLayer) {
                 u.layer.setStyle({
                     color: "#ffffff",
                     weight: 4,
                     opacity: 1,
                     fillOpacity: 0.85
                 });
+            } else if (!filtersActive || matches) {
+                u.layer.setStyle(
+                    style_NPSBoundaries_2_0(u.layer.feature)
+                );
+            } else {
+                u.layer.setStyle({
+                    opacity: 0.08,
+                    fillOpacity: 0.02,
+                    weight: 0.5
+                });
             }
-
-            // Restore matching units
+                        // Restore matching units
             else if (matches) {
                 u.layer.setStyle(
                     style_NPSBoundaries_2_0(u.layer.feature)
