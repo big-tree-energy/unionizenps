@@ -31,25 +31,15 @@ document.addEventListener("DOMContentLoaded", function () {
     // ------------------------------------------------
     // 2. COLLECT NPS FEATURES
     // ------------------------------------------------
-
     const units = [];
-
+    
     // Track the currently selected NPS unit
     let selectedUnitLayer = null;
-
+    
     // Highlight a selected unit
     function selectUnit(layer) {
         selectedUnitLayer = layer;
         updateMapStyles();
-    }
-        selectedUnitLayer = layer;
-
-        // Apply a prominent outline to the selected unit
-        selectedUnitLayer.setStyle({
-            color: "#ffffff",
-            weight: 4,
-            opacity: 1
-        });
     }
 
     npsLayer.eachLayer(function (layer) {
