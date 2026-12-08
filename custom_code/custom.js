@@ -18,6 +18,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const regionSelect = document.getElementById("nps-region");
     const unionSelect = document.getElementById("nps-union");
     const results = document.getElementById("nps-results");
+    const suggestions =
+    document.getElementById("nps-suggestions");
 
     const totalUnits = document.getElementById("total-units");
     const unionizedUnits = document.getElementById("unionized-units");
@@ -426,6 +428,91 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+    // ------------------------------------------------
+// SEARCH AUTOCOMPLETE
+// ------------------------------------------------
+
+function updateSuggestions() {
+
+    const query = search.value.toLowerCase().trim();
+
+    suggestions.replaceChildren();
+
+    if (query.length < 2) {
+        return;
+    }
+
+    const matches = units
+        .filter(function (u) {
+            return (u.name + " " + u.code)
+                .toLowerCase()
+                .includes(query);
+        })
+        .sort(function (a, b) {
+            return a.name.localeCompare(b.name);
+        })
+        .slice(0, 8);
+
+    if (matches.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "nps-suggestion-empty";
+        empty.textContent = "No matching NPS units found.";
+        suggestions.appendChild(empty);
+        return;
+    }
+
+        matches.forEach(function (u) {
+    
+            const item = document.createElement("div");
+    
+            item.className = "nps-suggestion";
+            item.tabIndex = 0;
+            item.setAttribute("role", "button");
+    
+            const name = document.createElement("strong");
+            name.textContent = u.name;
+    
+            const detail = document.createElement("small");
+            detail.textContent = u.code + " | " + u.union;
+    
+            item.append(name, detail);
+    
+            function selectSuggestion() {
+    
+                search.value = u.name;
+    
+                suggestions.replaceChildren();
+    
+                selectUnit(u.layer);
+    
+                const bounds = u.layer.getBounds();
+    
+                if (bounds.isValid()) {
+                    map.fitBounds(bounds, {
+                        padding: [30, 30],
+                        maxZoom: 11
+                    });
+                }
+    
+                updateDashboard();
+    
+                u.layer.openPopup();
+            }
+    
+            item.addEventListener("click", selectSuggestion);
+    
+            item.addEventListener("keydown", function (event) {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    selectSuggestion();
+                }
+            });
+    
+            suggestions.appendChild(item);
+    
+        });
+    }
+
     
     // ------------------------------------------------
     // DIM UNMATCHED NPS UNITS
@@ -502,7 +589,16 @@ document.addEventListener("DOMContentLoaded", function () {
     // 8. CONNECT FILTERS AND MAP
     // ------------------------------------------------
     
-    search.addEventListener("input", updateDashboard);
+    search.addEventListener("input", function () {
+        updateDashboard();
+        updateSuggestions();
+    });
+
+    search.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            suggestions.replaceChildren();
+        }
+    });
     
     unionSelect.addEventListener("change", updateDashboard);
     
