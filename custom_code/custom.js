@@ -85,13 +85,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     console.log("NPS units loaded:", units.length);
-    console.log(
-    "Region counts:",
-    units.reduce(function (counts, unit) {
-        counts[unit.region] = (counts[unit.region] || 0) + 1;
+    console.log("Region counts:", units.reduce((counts, u) => {
+        counts[u.region] = (counts[u.region] || 0) + 1;
         return counts;
-    }, {})
-);
+    }, {}));
     
     const regionNames = {
         "AKR": "Alaska",
