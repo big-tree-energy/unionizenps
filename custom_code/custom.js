@@ -544,7 +544,7 @@ function updateSuggestions() {
 
             const regionMatch =
                 !selectedRegion ||
-                u.region === selectedRegion;
+                (regionNames[u.region] || u.region) === selectedRegion;
 
             const matches =
                 searchMatch && unionMatch && regionMatch;
