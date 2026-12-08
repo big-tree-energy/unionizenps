@@ -22,6 +22,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const unionizedUnits = document.getElementById("unionized-units");
     const resultCount = document.getElementById("result-count");
 
+
     // ------------------------------------------------
     // 2. COLLECT NPS FEATURES
     // ------------------------------------------------
@@ -30,68 +31,71 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Track the currently selected NPS unit
     let selectedUnitLayer = null;
-    
+
     // Highlight a selected unit
     function selectUnit(layer) {
-    
+
         // Restore the previous unit's original styling
         if (selectedUnitLayer) {
             selectedUnitLayer.setStyle(
                 style_NPSBoundaries_2_0(selectedUnitLayer.feature)
             );
         }
-    
+
         selectedUnitLayer = layer;
-    
+
         // Apply a prominent outline to the selected unit
         selectedUnitLayer.setStyle({
             color: "#ffffff",
             weight: 4,
             opacity: 1
         });
-    
     }
 
-npsLayer.eachLayer(function (layer) {
+    npsLayer.eachLayer(function (layer) {
 
-    if (!layer.feature || !layer.getBounds().isValid()) {
-        return;
-    }
-
-    const p = layer.feature.properties;
-    const unitBounds = layer.getBounds();
-    const unitCenter = unitBounds.getCenter();
-
-    let matchedRegion = "";
-
-    regionLayer.eachLayer(function (region) {
-
-        if (
-            region.feature &&
-            region.feature.properties &&
-            region.getBounds().isValid() &&
-            region.getBounds().contains(unitCenter)
-        ) {
-            matchedRegion =
-                region.feature.properties.Region || "";
+        if (!layer.feature || !layer.getBounds().isValid()) {
+            return;
         }
-        
-    layer.on("click", function () {
-    selectUnit(layer);
+
+        const p = layer.feature.properties;
+        const unitBounds = layer.getBounds();
+        const unitCenter = unitBounds.getCenter();
+
+        let matchedRegion = "";
+
+        // Find which NPS region contains this unit
+        regionLayer.eachLayer(function (region) {
+
+            if (
+                region.feature &&
+                region.feature.properties &&
+                region.getBounds().isValid() &&
+                region.getBounds().contains(unitCenter)
+            ) {
+                matchedRegion =
+                    region.feature.properties.Region || "";
+            }
+
+        });
+
+        // Highlight units clicked directly on the map
+        layer.on("click", function () {
+            selectUnit(layer);
+        });
+
+        units.push({
+            layer: layer,
+            name: p.UNIT_NAME || "Unnamed unit",
+            code: p.UNIT_CODE || "",
+            union: p.Union_Acro || "Not Unionized",
+            region: matchedRegion
+        });
 
     });
-
-    units.push({
-        layer: layer,
-        name: p.UNIT_NAME || "Unnamed unit",
-        code: p.UNIT_CODE || "",
-        union: p.Union_Acro || "Not Unionized",
-        region: matchedRegion
-    });
-
-});
 
     console.log("NPS units loaded:", units.length);
+
 
     // ------------------------------------------------
     // 3. POPULATE FILTERS
