@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const search = document.getElementById("nps-search");
+    const homeButton = document.getElementById("nps-home-button");
     const regionSelect = document.getElementById("nps-region");
     const unionSelect = document.getElementById("nps-union");
     const results = document.getElementById("nps-results");
@@ -500,15 +501,37 @@ document.addEventListener("DOMContentLoaded", function () {
     // ------------------------------------------------
     // 8. CONNECT FILTERS AND MAP
     // ------------------------------------------------
-
+    
     search.addEventListener("input", updateDashboard);
-
+    
     unionSelect.addEventListener("change", updateDashboard);
-
+    
     regionSelect.addEventListener("change", updateDashboard);
-
+    
+    
+    // Reset Map Button
+    homeButton.addEventListener("click", function () {
+    
+        search.value = "";
+        unionSelect.value = "";
+        regionSelect.value = "";
+    
+        const bounds = npsLayer.getBounds();
+    
+        if (bounds.isValid()) {
+            map.fitBounds(bounds, {
+                padding: [30, 30]
+            });
+        }
+    
+        updateDashboard();
+    
+    });
+    
+    
     map.on("moveend", updateDashboard);
-
+    
+    
     // Allow Leaflet to calculate its new dimensions
     function resizeMap() {
         map.invalidateSize();
@@ -518,5 +541,5 @@ document.addEventListener("DOMContentLoaded", function () {
     setTimeout(resizeMap, 300);
     
     window.addEventListener("resize", resizeMap);
-
-});
+    
+    });
