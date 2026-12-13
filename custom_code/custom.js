@@ -522,13 +522,11 @@ function updateSuggestions() {
                 const bounds = u.layer.getBounds();
     
                 if (bounds.isValid()) {
-                    map.fitBounds(bounds, {
-                        padding: [30, 30],
-                        maxZoom: 11
+                    map.setView(bounds.getCenter(), 11, {
+                        animate: true
                     });
                 }
-    
-                updateDashboard();
+                                updateDashboard();
     
                 u.layer.openPopup();
             }
