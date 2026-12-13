@@ -61,6 +61,11 @@ document.addEventListener("DOMContentLoaded", function () {
     function selectUnit(layer) {
     
         selectedUnitLayer = layer;
+
+        console.log("Selected unit:", layer.feature.properties.UNIT_NAME);
+        console.log("Selected unit code:", layer.feature.properties.UNIT_CODE);
+        console.log("Selected unit bounds:", layer.getBounds().toBBoxString());
+        console.log("Selected geometry type:", layer.feature.geometry.type);
     
         // Get the selected unit's information
         const unit = units.find(function (u) {
