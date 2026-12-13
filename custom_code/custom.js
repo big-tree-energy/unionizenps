@@ -26,6 +26,27 @@ document.addEventListener("DOMContentLoaded", function () {
     const resultCount = document.getElementById("result-count");
     const unionizedPercentage =
         document.getElementById("unionized-percentage");
+        // Selected NPS Unit Information Panel
+    const selectedUnitName =
+        document.getElementById("selected-unit-name");
+    
+    const selectedUnitCode =
+        document.getElementById("selected-unit-code");
+    
+    const selectedUnitRegion =
+        document.getElementById("selected-unit-region");
+    
+    const selectedUnitUnion =
+        document.getElementById("selected-unit-union");
+    
+    const selectedUnitStatus =
+        document.getElementById("selected-unit-status");
+    
+    const selectedUnitEmpty =
+        document.getElementById("selected-unit-empty");
+    
+    const selectedUnitDetails =
+        document.getElementById("selected-unit-details");
 
 
     // ------------------------------------------------
@@ -38,7 +59,34 @@ document.addEventListener("DOMContentLoaded", function () {
     
     // Highlight a selected unit
     function selectUnit(layer) {
+    
         selectedUnitLayer = layer;
+    
+        // Get the selected unit's information
+        const unit = units.find(function (u) {
+            return u.layer === layer;
+        });
+    
+        if (!unit) return;
+    
+        // Populate the information panel
+        selectedUnitName.textContent = unit.name;
+        selectedUnitCode.textContent = unit.code;
+        selectedUnitRegion.textContent =
+            regionNames[unit.region] || unit.region || "Unavailable";
+    
+        selectedUnitUnion.textContent = unit.union;
+    
+        selectedUnitStatus.textContent =
+            unit.union !== "Not Unionized"
+                ? "Unionized"
+                : "Not Unionized";
+    
+        // Show the details and hide the empty message
+        selectedUnitEmpty.hidden = true;
+        selectedUnitDetails.hidden = false;
+    
+        // Update map highlighting
         updateMapStyles();
     }
 
@@ -592,7 +640,10 @@ function updateSuggestions() {
     
         // Clear selected NPS unit
         selectedUnitLayer = null;
-    
+        // Reset selected unit information panel
+        selectedUnitEmpty.hidden = false;
+        selectedUnitDetails.hidden = true;
+            
         const bounds = npsLayer.getBounds();
     
         if (bounds.isValid()) {
