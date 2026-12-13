@@ -394,17 +394,16 @@ document.addEventListener("DOMContentLoaded", function () {
             
                 const bounds = u.layer.getBounds();
             
-                if (bounds.isValid()) {
+            if (bounds.isValid()) {
             
-                    selectUnit(u.layer);
+                console.log("Before navigation:", map.getCenter(), map.getZoom());
             
-                    map.setView(bounds.getCenter(), 11, {
-                        animate: true
-                    });
+                map.setView(bounds.getCenter(), 11, {
+                    animate: false
+                });
             
-                   // u.layer.openPopup();
-            
-                }
+                console.log("Immediately after navigation:", map.getCenter(), map.getZoom());
+            }
 
 
                 map.once("moveend", function () {
@@ -531,10 +530,13 @@ function updateSuggestions() {
                 const bounds = u.layer.getBounds();
     
                 if (bounds.isValid()) {
-                    map.setView(bounds.getCenter(), 11, {
-                        animate: true
-                    });
-                }
+                console.log("Before navigation:", map.getCenter(), map.getZoom());
+                
+                map.setView(bounds.getCenter(), 11, {
+                    animate: false
+                });
+                
+                console.log("Immediately after navigation:", map.getCenter(), map.getZoom());
                                 updateDashboard();
     
                 //u.layer.openPopup();
