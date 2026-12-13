@@ -590,6 +590,9 @@ function updateSuggestions() {
         unionSelect.value = "";
         regionSelect.value = "";
     
+        // Clear selected NPS unit
+        selectedUnitLayer = null;
+    
         const bounds = npsLayer.getBounds();
     
         if (bounds.isValid()) {
