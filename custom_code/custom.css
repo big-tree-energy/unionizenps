@@ -286,3 +286,52 @@ body {
     color: #68797b;
     font-size: 12px;
 }
+
+/* Selected NPS Unit Information Panel */
+
+.selected-unit-panel {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding: 16px;
+    background-color: #f0f5f3;
+    border: 1px solid #d5e2de;
+    border-radius: 8px;
+}
+
+.selected-unit-panel h3 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    color: #315e59;
+}
+
+.selected-unit-panel h4 {
+    margin: 0 0 14px 0;
+    font-size: 17px;
+    color: #263b3a;
+}
+
+#selected-unit-empty {
+    margin: 0;
+    color: #68797b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.unit-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px solid #d5e2de;
+    font-size: 13px;
+}
+
+.unit-detail span {
+    color: #68797b;
+}
+
+.unit-detail strong {
+    color: #263b3a;
+    text-align: right;
+}
