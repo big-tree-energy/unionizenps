@@ -402,7 +402,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         animate: true
                     });
             
-                    u.layer.openPopup();
+                   // u.layer.openPopup();
             
                 }
             
@@ -532,7 +532,7 @@ function updateSuggestions() {
                 }
                                 updateDashboard();
     
-                u.layer.openPopup();
+                //u.layer.openPopup();
             }
     
             item.addEventListener("click", selectSuggestion);
