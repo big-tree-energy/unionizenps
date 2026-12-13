@@ -393,9 +393,8 @@ document.addEventListener("DOMContentLoaded", function () {
             
                     selectUnit(u.layer);
             
-                    map.fitBounds(bounds, {
-                        padding: [30, 30],
-                        maxZoom: 11
+                    map.setView(bounds.getCenter(), 11, {
+                        animate: true
                     });
             
                     u.layer.openPopup();
