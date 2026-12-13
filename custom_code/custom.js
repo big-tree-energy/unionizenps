@@ -319,7 +319,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 (regionNames[u.region] || u.region) === selectedRegion;
 
             const bounds = u.layer.getBounds();
-            console.log("Selected unit center:", bounds.getCenter());
+            console.log("Sequoia selection center:", bounds.getCenter());
             
             const extentMatch =
                 bounds &&
