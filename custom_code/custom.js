@@ -405,7 +405,12 @@ document.addEventListener("DOMContentLoaded", function () {
                    // u.layer.openPopup();
             
                 }
-            
+
+
+                map.once("moveend", function () {
+                console.log("Map center after selection:", map.getCenter());
+                console.log("Map zoom after selection:", map.getZoom());
+            });
             }
 
             item.addEventListener("click", zoomToUnit);
