@@ -394,22 +394,25 @@ document.addEventListener("DOMContentLoaded", function () {
             
                 const bounds = u.layer.getBounds();
             
-            if (bounds.isValid()) {
+                if (bounds.isValid()) {
             
-                console.log("Before navigation:", map.getCenter(), map.getZoom());
+                    selectUnit(u.layer);
             
-                map.setView(bounds.getCenter(), 11, {
-                    animate: false
-                });
+                    console.log("Before navigation:", map.getCenter(), map.getZoom());
             
-                console.log("Immediately after navigation:", map.getCenter(), map.getZoom());
-            }
-
-
-                map.once("moveend", function () {
-                console.log("Map center after selection:", map.getCenter());
-                console.log("Map zoom after selection:", map.getZoom());
-            });
+                    map.setView(bounds.getCenter(), 11, {
+                        animate: false
+                    });
+            
+                    console.log("Immediately after navigation:", map.getCenter(), map.getZoom());
+            
+                    map.once("moveend", function () {
+                        console.log("Map center after selection:", map.getCenter());
+                        console.log("Map zoom after selection:", map.getZoom());
+                    });
+            
+                }
+            
             }
 
             item.addEventListener("click", zoomToUnit);
@@ -520,28 +523,37 @@ function updateSuggestions() {
             item.append(name, detail);
     
             function selectSuggestion() {
-    
+            
                 search.value = u.name;
-    
+            
                 suggestions.replaceChildren();
-    
+            
                 selectUnit(u.layer);
-    
+            
                 const bounds = u.layer.getBounds();
-    
+            
                 if (bounds.isValid()) {
-                console.log("Before navigation:", map.getCenter(), map.getZoom());
-                
-                map.setView(bounds.getCenter(), 11, {
-                    animate: false
-                });
-                
-                console.log("Immediately after navigation:", map.getCenter(), map.getZoom());
-                                updateDashboard();
-    
-                //u.layer.openPopup();
+            
+                    console.log("Before navigation:", map.getCenter(), map.getZoom());
+            
+                    map.setView(bounds.getCenter(), 11, {
+                        animate: false
+                    });
+            
+                    console.log("Immediately after navigation:", map.getCenter(), map.getZoom());
+            
+                    map.once("moveend", function () {
+                        console.log("Map center after selection:", map.getCenter());
+                        console.log("Map zoom after selection:", map.getZoom());
+                    });
+            
+                    updateDashboard();
+            
+                    // u.layer.openPopup();
+            
+                }
+            
             }
-    
             item.addEventListener("click", selectSuggestion);
     
             item.addEventListener("keydown", function (event) {
