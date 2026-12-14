@@ -528,16 +528,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Count units by region
         const regionCounts = {};
-
+        
         filtered.forEach(function (u) {
-
+        
             const region = u.region || "Region unavailable";
-
-            regionCounts[region] =
-                (regionCounts[region] || 0) + 1;
-
+        
+            const displayName =
+                regionNames[region] || region;
+        
+            regionCounts[displayName] =
+                (regionCounts[displayName] || 0) + 1;
+        
         });
-
+        
         regionChart.data.labels =
             Object.keys(regionCounts);
 
