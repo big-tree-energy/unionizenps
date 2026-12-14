@@ -201,11 +201,21 @@ document.addEventListener("DOMContentLoaded", function () {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-
-                plugins: {
-                    legend: { display: false }
+        
+             plugins: {
+                legend: {
+                    display: false
                 },
-
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return " NPS Units: " + context.parsed.y;
+                        }
+                    },
+                    padding: 10,
+                    displayColors: false
+                }
+            },
                 scales: {
                     y: {
                         beginAtZero: true,
@@ -259,9 +269,20 @@ document.addEventListener("DOMContentLoaded", function () {
                 maintainAspectRatio: false,
 
                 plugins: {
-                    legend: { display: false }
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return " NPS Units: " + context.parsed.y;
+                            }
+                        },
+                        padding: 10,
+                        displayColors: false
+                    }
                 },
-
+                
                 scales: {
                     y: {
                         beginAtZero: true,
