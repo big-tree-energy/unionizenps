@@ -38,6 +38,15 @@ document.addEventListener("DOMContentLoaded", function () {
     
     const selectedUnitUnion =
         document.getElementById("selected-unit-union");
+
+    const selectedUnitBusCode =
+        document.getElementById("selected-unit-bus-code");
+
+    const selectedUnitLocalNumber =
+        document.getElementById("selected-unit-local-number");
+    
+    const selectedUnitEmail =
+        document.getElementById("selected-unit-email");
     
     const selectedUnitStatus =
         document.getElementById("selected-unit-status");
