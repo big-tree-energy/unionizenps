@@ -87,7 +87,7 @@ document.addEventListener("DOMContentLoaded", function () {
         selectedUnitDetails.hidden = false;
     
         // Update map highlighting
-        updateMapStyles();
+        updateDashboard();
     }
 
     npsLayer.eachLayer(function (layer) {
@@ -465,9 +465,14 @@ document.addEventListener("DOMContentLoaded", function () {
             const item = document.createElement("div");
 
             item.className = "nps-result";
+
+            if (u.layer === selectedUnitLayer) {
+                item.classList.add("selected");
+            }
+            
             item.tabIndex = 0;
             item.setAttribute("role", "button");
-
+            
             const title = document.createElement("strong");
             title.textContent = u.name;
 
