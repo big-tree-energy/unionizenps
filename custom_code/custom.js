@@ -680,7 +680,15 @@ function updateSuggestions() {
     });
     
     
-    map.on("moveend", updateDashboard);
+    map.on("moveend", function () {
+
+        console.log("MOVEEND before dashboard:", map.getCenter(), map.getZoom());
+    
+        updateDashboard();
+    
+        console.log("MOVEEND after dashboard:", map.getCenter(), map.getZoom());
+    
+    });
     
     
     // Allow Leaflet to calculate its new dimensions
