@@ -85,7 +85,16 @@ document.addEventListener("DOMContentLoaded", function () {
             regionNames[unit.region] || unit.region || "Unavailable";
     
         selectedUnitUnion.textContent = unit.union;
-    
+
+        selectedUnitBusCode.textContent =
+            unit.busCode || "Unavailable";
+        
+        selectedUnitLocalNumber.textContent =
+            unit.localNumber || "Unavailable";
+        
+        selectedUnitEmail.textContent =
+            unit.email || "Unavailable";
+                
         selectedUnitStatus.textContent =
             unit.union !== "Not Unionized"
                 ? "Unionized"
@@ -121,7 +130,10 @@ document.addEventListener("DOMContentLoaded", function () {
             name: p.UNIT_NAME || "Unnamed unit",
             code: p.UNIT_CODE || "",
             union: p.Union_Acro || "Not Unionized",
-            region: matchedRegion
+            region: matchedRegion,
+            busCode: p.Bus_Code || "",
+            localNumber: p.Local_Num || "",
+            email: p.Email || ""
         });
 
     });
