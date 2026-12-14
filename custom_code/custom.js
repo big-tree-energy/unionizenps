@@ -746,10 +746,45 @@ function updateSuggestions() {
     // ------------------------------------------------
     
     search.addEventListener("input", function () {
+    
+        const query = search.value.trim().toLowerCase();
+    
+        // Check for an exact union name
+        const matchingUnions = [
+            ...new Set(units.map(u => u.union))
+        ];
+    
+        const matchingUnion = matchingUnions.find(function (name) {
+            return name.toLowerCase() === query;
+        });
+    
+        // Check for an exact region name
+        const matchingRegions = [
+            ...new Set(units.map(u =>
+                regionNames[u.region] || u.region
+            ))
+        ];
+    
+        const matchingRegion = matchingRegions.find(function (name) {
+            return name.toLowerCase() === query;
+        });
+    
+        // Apply matching dropdown filters
+        if (matchingUnion) {
+            unionSelect.value = matchingUnion;
+            regionSelect.value = "";
+        } else if (matchingRegion) {
+            regionSelect.value = matchingRegion;
+            unionSelect.value = "";
+        } else {
+            unionSelect.value = "";
+            regionSelect.value = "";
+        }
+    
         updateDashboard();
         updateSuggestions();
     });
-
+    
     search.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
             suggestions.replaceChildren();
