@@ -615,6 +615,77 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ------------------------------------------------
+    // 8. DOWNLOAD FILTERED RESULTS AS CSV
+    // ------------------------------------------------
+
+    downloadCsvButton.addEventListener("click", function () {
+
+        const filtered = getFilteredUnits();
+
+        const headers = [
+            "Unit Name",
+            "Unit Code",
+            "NPS Region",
+            "Union Affiliation",
+            "Bus Code",
+            "Union Local Number",
+            "Union Email",
+            "Status"
+        ];
+
+        const rows = filtered.map(function (u) {
+
+            return [
+                u.name,
+                u.code,
+                regionNames[u.region] || u.region || "",
+                u.union,
+                u.busCode,
+                u.localNumber,
+                u.email,
+                u.union !== "Not Unionized"
+                    ? "Unionized"
+                    : "Not Unionized"
+            ];
+
+        });
+
+        // Escape values for CSV
+        function escapeCsv(value) {
+            return '"' +
+                String(value ?? "").replace(/"/g, '""') +
+                '"';
+        }
+
+        const csvContent = [
+            headers,
+            ...rows
+        ]
+        .map(function (row) {
+            return row.map(escapeCsv).join(",");
+        })
+        .join("\r\n");
+
+        const blob = new Blob(
+            ["\uFEFF" + csvContent],
+            { type: "text/csv;charset=utf-8;" }
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "nps-unit-results.csv";
+
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        URL.revokeObjectURL(url);
+
+    });
+    
+    // ------------------------------------------------
 // SEARCH AUTOCOMPLETE
 // ------------------------------------------------
 
