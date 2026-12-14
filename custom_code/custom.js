@@ -36,7 +36,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const originalPanBy = map.panBy;
     map.panBy = function (...args) {
-        console.trace("MAP panBy called:", args);
+        console.log("MAP panBy arguments:", args);
+        console.log("MAP panBy call stack:\n", new Error().stack);
         return originalPanBy.apply(this, args);
     };
     
