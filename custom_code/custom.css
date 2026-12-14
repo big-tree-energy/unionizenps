@@ -199,7 +199,7 @@ body {
 }
 
 /* ================================================
-   7. SELECTED NPS UNIT INFORMATION
+   SELECTED UNIT INFORMATION PANEL
 ================================================ */
 
 .selected-unit-panel {
@@ -208,19 +208,25 @@ body {
     padding: 16px;
     background-color: #f0f5f3;
     border: 1px solid #d5e2de;
+    border-left: 4px solid #315e59;
     border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(25, 63, 70, 0.06);
 }
 
 .selected-unit-panel h3 {
-    margin: 0 0 12px;
-    font-size: 16px;
+    margin: 0 0 12px 0;
+    font-size: 15px;
+    font-weight: 600;
     color: #315e59;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .selected-unit-panel h4 {
-    margin: 0 0 14px;
-    font-size: 17px;
-    color: #263b3a;
+    margin: 0 0 14px 0;
+    font-size: 18px;
+    line-height: 1.35;
+    color: #193f46;
 }
 
 #selected-unit-empty {
@@ -235,7 +241,7 @@ body {
     justify-content: space-between;
     align-items: flex-start;
     gap: 12px;
-    padding: 8px 0;
+    padding: 9px 0;
     border-top: 1px solid #d5e2de;
     font-size: 13px;
 }
