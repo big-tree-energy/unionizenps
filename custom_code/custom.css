@@ -163,11 +163,12 @@ body {
     outline: none;
 }
 
-.nps-suggestion small {
+.nps-suggestion-detail {
     display: block;
     margin-top: 4px;
     color: #68797b;
     font-size: 11px;
+    line-height: 1.4;
 }
 
 .nps-suggestion-empty {
