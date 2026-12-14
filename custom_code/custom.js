@@ -531,30 +531,31 @@ function updateSuggestions() {
                 selectUnit(u.layer);
             
                 const bounds = u.layer.getBounds();
-                console.log("Sequoia selection center:", bounds.getCenter());
             
-                if (bounds.isValid()) {
+                if (!bounds.isValid()) return;
             
-                    console.log("Before navigation:", map.getCenter(), map.getZoom());
+                const targetCenter = bounds.getCenter();
             
-                    map.setView(bounds.getCenter(), 11, {
-                        animate: false
-                    });
+                console.log("Selected unit:", u.name);
+                console.log("Target center:", targetCenter);
+                console.log("Map center before:", map.getCenter());
             
-                    console.log("Immediately after navigation:", map.getCenter(), map.getZoom());
+                // Register the listener BEFORE moving the map
+                map.once("moveend", function () {
+                    console.log("Map center after:", map.getCenter());
+                    console.log("Map zoom after:", map.getZoom());
+                });
             
-                    map.once("moveend", function () {
-                        console.log("Map center after selection:", map.getCenter());
-                        console.log("Map zoom after selection:", map.getZoom());
-                    });
+                map.setView(targetCenter, 11, {
+                    animate: false
+                });
             
-                    updateDashboard();
+                console.log("Map center immediately after:", map.getCenter());
             
-                    // u.layer.openPopup();
-            
-                }
+                updateDashboard();
             
             }
+            
             item.addEventListener("click", selectSuggestion);
     
             item.addEventListener("keydown", function (event) {
