@@ -24,6 +24,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const totalUnits = document.getElementById("total-units");
     const unionizedUnits = document.getElementById("unionized-units");
     const resultCount = document.getElementById("result-count");
+    const downloadCsvButton =
+        document.getElementById("download-csv");
     const unionizedPercentage =
         document.getElementById("unionized-percentage");
         // Selected NPS Unit Information Panel
