@@ -95,28 +95,39 @@ body {
 
 .statistics {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
     margin-top: 18px;
 }
 
 .stat-card {
     background: #eef3f1;
-    border-radius: 7px;
-    padding: 13px;
+    border: 1px solid #e1eae6;
+    border-radius: 8px;
+    padding: 12px 8px;
+    min-width: 0;
+    text-align: center;
 }
 
 .stat-card span {
     display: block;
-    font-size: 11px;
+    font-size: 10px;
+    line-height: 1.4;
     color: #637477;
 }
 
 .stat-card strong {
     display: block;
-    font-size: 25px;
-    margin-top: 5px;
+    font-size: 23px;
+    margin-top: 7px;
     color: #193f46;
+}
+
+/* Stack statistics on narrow screens */
+@media (max-width: 400px) {
+    .statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 /* ================================================
