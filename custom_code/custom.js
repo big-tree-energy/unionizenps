@@ -371,10 +371,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
         return units.filter(function (u) {
 
-            const searchMatch =
-                (u.name + " " + u.code)
-                    .toLowerCase()
-                    .includes(query);
+        const searchMatch =
+            (
+                u.name + " " +
+                u.code + " " +
+                u.union + " " +
+                (regionNames[u.region] || u.region)
+            )
+            .toLowerCase()
+            .includes(query);
 
             const unionMatch =
                 !selectedUnion ||
@@ -578,9 +583,14 @@ function updateSuggestions() {
 
     const matches = units
         .filter(function (u) {
-            return (u.name + " " + u.code)
-                .toLowerCase()
-                .includes(query);
+        return (
+            u.name + " " +
+            u.code + " " +
+            u.union + " " +
+            (regionNames[u.region] || u.region)
+        )
+            .toLowerCase()
+            .includes(query);
         })
         .sort(function (a, b) {
             return a.name.localeCompare(b.name);
