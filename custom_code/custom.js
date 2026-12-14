@@ -617,7 +617,10 @@ function updateSuggestions() {
             name.textContent = u.name;
     
             const detail = document.createElement("small");
-            detail.textContent = u.code + " | " + u.union;
+            detail.textContent =
+                u.code + " | " +
+                u.union + " | " +
+                (regionNames[u.region] || u.region);
     
             item.append(name, detail);
     
