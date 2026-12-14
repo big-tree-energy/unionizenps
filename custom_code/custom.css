@@ -287,6 +287,12 @@ body {
     outline: none;
 }
 
+.nps-result.selected {
+    background: #e5efeb;
+    border-left: 4px solid #315e59;
+    padding-left: 8px;
+}
+
 .nps-result strong {
     display: block;
     font-size: 13px;
