@@ -511,9 +511,18 @@ document.addEventListener("DOMContentLoaded", function () {
             Object.values(unionCounts);
 
         unionChart.data.datasets[0].backgroundColor =
-            Object.keys(unionCounts).map(
-                name => unionColors[name] || "#999999"
-            );
+            Object.keys(unionCounts).map(name => {
+        
+                const baseColor = unionColors[name] || "#999999";
+        
+                if (!unionSelect.value) {
+                    return baseColor;
+                }
+        
+                return name === unionSelect.value
+                    ? baseColor
+                    : "#dce5e2";
+            });
 
         unionChart.update();
 
@@ -534,6 +543,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         regionChart.data.datasets[0].data =
             Object.values(regionCounts);
+        regionChart.data.datasets[0].backgroundColor =
+            Object.keys(regionCounts).map(name => {
+        
+                if (!regionSelect.value) {
+                    return "#508c87";
+                }
+        
+                return name === regionSelect.value
+                    ? "#315e59"
+                    : "#dce5e2";
+            });
 
         regionChart.update();
 
