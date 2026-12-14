@@ -34,6 +34,32 @@ document.addEventListener("DOMContentLoaded", function () {
         return originalFlyTo.apply(this, args);
     };
 
+    const originalPanBy = map.panBy;
+    map.panBy = function (...args) {
+        console.trace("MAP panBy called:", args);
+        return originalPanBy.apply(this, args);
+    };
+    
+    const originalResetView = map._resetView;
+    map._resetView = function (...args) {
+        console.trace("MAP _resetView called:", args);
+        return originalResetView.apply(this, args);
+    };
+    
+    const originalMove = map._move;
+    map._move = function (...args) {
+        console.trace("MAP _move called:", args);
+        return originalMove.apply(this, args);
+    };
+
+    map.on("movestart", function () {
+        console.trace(
+            "MAP MOVESTART:",
+            map.getCenter(),
+            map.getZoom()
+        );
+    });
+    
     if (!npsLayer || typeof Chart === "undefined") {
         console.error("NPS layer or Chart.js not found.");
         return;
