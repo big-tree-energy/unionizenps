@@ -156,9 +156,11 @@
         <script>
         var highlightLayer;
         function highlightFeature(e) {
-            highlightLayer = e.target;
-            highlightLayer.openPopup();
-        }
+		    highlightLayer = e.target;
+		
+		    highlightLayer.getPopup().options.autoPan = false;
+		    highlightLayer.openPopup();
+		}
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
         }).fitBounds([[30.361805930977383,-128.48987633499428],[44.342268077882444,-89.98198142829077]]);
