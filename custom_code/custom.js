@@ -8,6 +8,32 @@ document.addEventListener("DOMContentLoaded", function () {
     const npsLayer = layer_NPSBoundaries_2;
     const regionLayer = layer_NPSRegionalBoundaries_1;
 
+    // TEMPORARY MAP NAVIGATION DIAGNOSTICS
+
+    const originalSetView = map.setView;
+    map.setView = function (...args) {
+        console.trace("MAP setView called:", args);
+        return originalSetView.apply(this, args);
+    };
+    
+    const originalFitBounds = map.fitBounds;
+    map.fitBounds = function (...args) {
+        console.trace("MAP fitBounds called:", args);
+        return originalFitBounds.apply(this, args);
+    };
+    
+    const originalPanTo = map.panTo;
+    map.panTo = function (...args) {
+        console.trace("MAP panTo called:", args);
+        return originalPanTo.apply(this, args);
+    };
+    
+    const originalFlyTo = map.flyTo;
+    map.flyTo = function (...args) {
+        console.trace("MAP flyTo called:", args);
+        return originalFlyTo.apply(this, args);
+    };
+
     if (!npsLayer || typeof Chart === "undefined") {
         console.error("NPS layer or Chart.js not found.");
         return;
