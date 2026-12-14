@@ -688,11 +688,16 @@ function updateSuggestions() {
 
         units.forEach(function (u) {
 
-            const searchMatch =
-                (u.name + " " + u.code)
-                    .toLowerCase()
-                    .includes(query);
-
+         const searchMatch =
+            (
+                u.name + " " +
+                u.code + " " +
+                u.union + " " +
+                (regionNames[u.region] || u.region)
+            )
+            .toLowerCase()
+            .includes(query);
+            
             const unionMatch =
                 !selectedUnion ||
                 u.union === selectedUnion;
