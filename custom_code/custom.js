@@ -8,59 +8,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const npsLayer = layer_NPSBoundaries_2;
     const regionLayer = layer_NPSRegionalBoundaries_1;
 
-    // TEMPORARY MAP NAVIGATION DIAGNOSTICS
-
-    const originalSetView = map.setView;
-    map.setView = function (...args) {
-        console.trace("MAP setView called:", args);
-        return originalSetView.apply(this, args);
-    };
-    
-    const originalFitBounds = map.fitBounds;
-    map.fitBounds = function (...args) {
-        console.trace("MAP fitBounds called:", args);
-        return originalFitBounds.apply(this, args);
-    };
-    
-    const originalPanTo = map.panTo;
-    map.panTo = function (...args) {
-        console.trace("MAP panTo called:", args);
-        return originalPanTo.apply(this, args);
-    };
-    
-    const originalFlyTo = map.flyTo;
-    map.flyTo = function (...args) {
-        console.trace("MAP flyTo called:", args);
-        return originalFlyTo.apply(this, args);
-    };
-
-    const originalPanBy = map.panBy;
-    map.panBy = function (...args) {
-        console.log("MAP panBy arguments:", args);
-        console.log("MAP panBy call stack:\n", new Error().stack);
-        return originalPanBy.apply(this, args);
-    };
-    
-    const originalResetView = map._resetView;
-    map._resetView = function (...args) {
-        console.trace("MAP _resetView called:", args);
-        return originalResetView.apply(this, args);
-    };
-    
-    const originalMove = map._move;
-    map._move = function (...args) {
-        console.trace("MAP _move called:", args);
-        return originalMove.apply(this, args);
-    };
-
-    map.on("movestart", function () {
-        console.trace(
-            "MAP MOVESTART:",
-            map.getCenter(),
-            map.getZoom()
-        );
-    });
-    
     if (!npsLayer || typeof Chart === "undefined") {
         console.error("NPS layer or Chart.js not found.");
         return;
@@ -115,11 +62,6 @@ document.addEventListener("DOMContentLoaded", function () {
     
         selectedUnitLayer = layer;
 
-        console.log("Selected unit:", layer.feature.properties.UNIT_NAME);
-        console.log("Selected unit code:", layer.feature.properties.UNIT_CODE);
-        console.log("Selected unit bounds:", layer.getBounds().toBBoxString());
-        console.log("Selected geometry type:", layer.feature.geometry.type);
-    
         // Get the selected unit's information
         const unit = units.find(function (u) {
             return u.layer === layer;
@@ -734,12 +676,7 @@ function updateSuggestions() {
     
     
     map.on("moveend", function () {
-
-        console.log("MOVEEND before dashboard:", map.getCenter(), map.getZoom());
-    
         updateDashboard();
-    
-        console.log("MOVEEND after dashboard:", map.getCenter(), map.getZoom());
     
     });
     
