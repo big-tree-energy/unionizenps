@@ -201,21 +201,22 @@ document.addEventListener("DOMContentLoaded", function () {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-        
-             plugins: {
-                legend: {
-                    display: false
-                },
-                tooltip: {
-                    callbacks: {
-                        label: function(context) {
-                            return " NPS Units: " + context.parsed.y;
-                        }
+
+                plugins: {
+                    legend: {
+                        display: false
                     },
-                    padding: 10,
-                    displayColors: false
-                }
-            },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return " NPS Units: " + context.parsed.y;
+                            }
+                        },
+                        padding: 10,
+                        displayColors: false
+                    }
+                },
+
                 scales: {
                     y: {
                         beginAtZero: true,
@@ -252,7 +253,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     }
                 },
 
-                onClick: function (event, elements) {
+                onClick: function(event, elements) {
 
                     if (!elements.length) return;
 
@@ -270,6 +271,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
     );
+
 
     const regionChart = new Chart(
         document.getElementById("region-chart"),
@@ -304,60 +306,58 @@ document.addEventListener("DOMContentLoaded", function () {
                         displayColors: false
                     }
                 },
-                
 
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: {
-                        precision: 0,
-                        color: "#637477",
-                        font: {
-                            size: 11
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0,
+                            color: "#637477",
+                            font: {
+                                size: 11
+                            }
+                        },
+                        grid: {
+                            color: "#e5ece9"
+                        },
+                        border: {
+                            display: false
                         }
                     },
-                    grid: {
-                        color: "#e5ece9"
-                    },
-                    border: {
-                        display: false
+                    x: {
+                        ticks: {
+                            color: "#637477",
+                            font: {
+                                size: 10
+                            }
+                        },
+                        grid: {
+                            display: false
+                        },
+                        border: {
+                            display: false
+                        }
                     }
                 },
-                x: {
-                    ticks: {
-                        color: "#637477",
-                        font: {
-                            size: 10
-                        }
-                    },
-                    grid: {
-                        display: false
-                    },
-                    border: {
-                        display: false
-                    }
+
+                onClick: function(event, elements) {
+
+                    if (!elements.length) return;
+
+                    const index = elements[0].index;
+                    const selectedRegion =
+                        this.data.labels[index];
+
+                    regionSelect.value =
+                        regionSelect.value === selectedRegion
+                            ? ""
+                            : selectedRegion;
+
+                    updateDashboard();
                 }
-            },
-            
-            onClick: function (event, elements) {
-            
-                if (!elements.length) return;
-            
-                const index = elements[0].index;
-                const selectedRegion =
-                    this.data.labels[index];
-            
-                regionSelect.value =
-                    regionSelect.value === selectedRegion
-                        ? ""
-                        : selectedRegion;
-            
-                updateDashboard();
             }
-            }
-            }
-            );
-            
+        }
+    );
 
     // ------------------------------------------------
     // 6. FILTER DATA
