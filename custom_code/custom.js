@@ -431,8 +431,27 @@ document.addEventListener("DOMContentLoaded", function () {
         unionizedPercentage.textContent =
             percentage.toFixed(1) + "%";
 
-        resultCount.textContent =
-            filtered.length + " units in current map view";
+        if (unionSelect.value) {
+
+            resultCount.textContent =
+                filtered.length + " " + unionSelect.value + " units";
+        
+        } else if (regionSelect.value) {
+        
+            resultCount.textContent =
+                filtered.length + " " + regionSelect.value + " units";
+        
+        } else if (search.value.trim()) {
+        
+            resultCount.textContent =
+                filtered.length + " matching units";
+        
+        } else {
+        
+            resultCount.textContent =
+                filtered.length + " units in current map view";
+        
+        }
 
         // Results list
         results.replaceChildren();
