@@ -1,8 +1,15 @@
 
-html, body {
-    margin: 0;
+/* ================================================
+   1. PAGE AND MAIN LAYOUT
+================================================ */
+
+html,
+body {
     width: 100%;
     height: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
     overflow: hidden;
     font-family: Arial, sans-serif;
 }
@@ -10,19 +17,25 @@ html, body {
 #app-shell {
     display: flex;
     width: 100%;
-    height: 800px;
-    min-height: 500px;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
     overflow: hidden;
     background: #f5f7f6;
 }
 
-/* Sidebar */
+/* ================================================
+   2. SIDEBAR
+================================================ */
 
 #nps-sidebar {
+    flex: 0 0 370px;
     width: 370px;
     min-width: 320px;
+    height: 100%;
     display: flex;
     flex-direction: column;
+    box-sizing: border-box;
     background: #fff;
     border-right: 1px solid #d8e0df;
     z-index: 1000;
@@ -50,6 +63,7 @@ html, body {
     padding: 16px;
     overflow-y: auto;
     flex: 1;
+    min-height: 0;
 }
 
 .sidebar-content label {
@@ -75,7 +89,9 @@ html, body {
     color: #29494d;
 }
 
-/* Statistics */
+/* ================================================
+   3. STATISTICS
+================================================ */
 
 .statistics {
     display: grid;
@@ -103,7 +119,9 @@ html, body {
     color: #193f46;
 }
 
-/* Charts */
+/* ================================================
+   4. CHARTS
+================================================ */
 
 .chart-container {
     position: relative;
@@ -111,7 +129,118 @@ html, body {
     width: 100%;
 }
 
-/* Results */
+/* ================================================
+   5. SEARCH AND AUTOCOMPLETE
+================================================ */
+
+#nps-suggestions {
+    position: relative;
+    z-index: 2000;
+}
+
+.nps-suggestion {
+    padding: 10px;
+    border-bottom: 1px solid #e4e9e8;
+    cursor: pointer;
+    background: white;
+    font-size: 13px;
+}
+
+.nps-suggestion:hover,
+.nps-suggestion:focus {
+    background: #edf4f1;
+    outline: none;
+}
+
+.nps-suggestion small {
+    display: block;
+    margin-top: 4px;
+    color: #68797b;
+    font-size: 11px;
+}
+
+.nps-suggestion-empty {
+    padding: 10px;
+    color: #68797b;
+    font-size: 12px;
+}
+
+/* ================================================
+   6. RESET MAP BUTTON
+================================================ */
+
+#nps-home-button {
+    width: 100%;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    background-color: #508c87;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#nps-home-button:hover {
+    background-color: #3d706c;
+}
+
+/* ================================================
+   7. SELECTED NPS UNIT INFORMATION
+================================================ */
+
+.selected-unit-panel {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding: 16px;
+    background-color: #f0f5f3;
+    border: 1px solid #d5e2de;
+    border-radius: 8px;
+}
+
+.selected-unit-panel h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: #315e59;
+}
+
+.selected-unit-panel h4 {
+    margin: 0 0 14px;
+    font-size: 17px;
+    color: #263b3a;
+}
+
+#selected-unit-empty {
+    margin: 0;
+    color: #68797b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.unit-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px solid #d5e2de;
+    font-size: 13px;
+}
+
+.unit-detail span {
+    color: #68797b;
+}
+
+.unit-detail strong {
+    color: #263b3a;
+    text-align: right;
+}
+
+/* ================================================
+   8. SEARCH RESULTS
+================================================ */
 
 .results-header {
     display: flex;
@@ -153,72 +282,10 @@ html, body {
     color: #68797b;
 }
 
-/* Map */
+/* ================================================
+   9. MAP
+================================================ */
 
-#map {
-    flex: 1;
-    min-width: 0;
-    height: auto !important;
-    width: auto !important;
-}
-
-/* Mobile */
-
-@media (max-width: 700px) {
-    #app-shell {
-        height: 850px;
-        flex-direction: column-reverse;
-    }
-
-    #map {
-        flex: 1;
-        min-height: 350px;
-    }
-
-    #nps-sidebar {
-        width: 100%;
-        min-width: 0;
-        height: 45%;
-        flex-shrink: 0;
-    }
-
-    .chart-container {
-        height: 160px;
-    }
-}
-
-/* Make the application fill the entire browser window */
-
-html,
-body {
-    width: 100%;
-    height: 100%;
-    min-height: 100%;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-}
-
-/* Main split-screen layout */
-#app-shell {
-    display: flex;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    min-height: 0;
-    overflow: hidden;
-}
-
-/* Left sidebar */
-#nps-sidebar {
-    flex: 0 0 300px;
-    width: 300px;
-    height: 100%;
-    overflow-y: auto;
-    box-sizing: border-box;
-}
-
-/* Map fills all remaining space */
 #map {
     flex: 1 1 0;
     width: 0 !important;
@@ -227,111 +294,37 @@ body {
     min-height: 0;
 }
 
-/* Make sure Leaflet fills its map container */
 .leaflet-container {
     width: 100%;
     height: 100%;
 }
 
-/* Reset Map Button */
+/* ================================================
+   10. MOBILE LAYOUT
+================================================ */
 
-#nps-home-button {
-    width: 100%;
-    padding: 10px 14px;
-    margin-bottom: 12px;
-    background-color: #508c87;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
+@media (max-width: 700px) {
 
-#nps-home-button:hover {
-    background-color: #3d706c;
-}
+    #app-shell {
+        flex-direction: column-reverse;
+    }
 
-/* Search autocomplete */
+    #map {
+        flex: 1 1 auto;
+        width: 100% !important;
+        min-height: 350px;
+    }
 
-#nps-suggestions {
-    position: relative;
-    z-index: 2000;
-}
+    #nps-sidebar {
+        flex: 0 0 45%;
+        width: 100%;
+        min-width: 0;
+        height: 45%;
+        border-right: none;
+        border-top: 1px solid #d8e0df;
+    }
 
-.nps-suggestion {
-    padding: 10px;
-    border-bottom: 1px solid #e4e9e8;
-    cursor: pointer;
-    background: white;
-    font-size: 13px;
-}
-
-.nps-suggestion:hover,
-.nps-suggestion:focus {
-    background: #edf4f1;
-    outline: none;
-}
-
-.nps-suggestion small {
-    display: block;
-    margin-top: 4px;
-    color: #68797b;
-    font-size: 11px;
-}
-
-.nps-suggestion-empty {
-    padding: 10px;
-    color: #68797b;
-    font-size: 12px;
-}
-
-/* Selected NPS Unit Information Panel */
-
-.selected-unit-panel {
-    margin-top: 20px;
-    margin-bottom: 20px;
-    padding: 16px;
-    background-color: #f0f5f3;
-    border: 1px solid #d5e2de;
-    border-radius: 8px;
-}
-
-.selected-unit-panel h3 {
-    margin: 0 0 12px 0;
-    font-size: 16px;
-    color: #315e59;
-}
-
-.selected-unit-panel h4 {
-    margin: 0 0 14px 0;
-    font-size: 17px;
-    color: #263b3a;
-}
-
-#selected-unit-empty {
-    margin: 0;
-    color: #68797b;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-.unit-detail {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 8px 0;
-    border-top: 1px solid #d5e2de;
-    font-size: 13px;
-}
-
-.unit-detail span {
-    color: #68797b;
-}
-
-.unit-detail strong {
-    color: #263b3a;
-    text-align: right;
+    .chart-container {
+        height: 160px;
+    }
 }
