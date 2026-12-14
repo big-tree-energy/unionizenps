@@ -163,7 +163,7 @@ body {
     outline: none;
 }
 
-.nps-suggestion-detail {
+.nps-suggestion small {
     display: block;
     margin-top: 4px;
     color: #68797b;
