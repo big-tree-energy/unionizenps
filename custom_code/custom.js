@@ -58,6 +58,7 @@ document.addEventListener("DOMContentLoaded", function () {
     
     const selectedUnitDetails =
         document.getElementById("selected-unit-details");
+    const sortSelect = document.getElementById("nps-sort");
 
 
     // ------------------------------------------------
