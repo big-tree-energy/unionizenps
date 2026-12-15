@@ -623,11 +623,11 @@ document.addEventListener("DOMContentLoaded", function () {
         const regionNamesList = Object.keys(regionCounts);
         const regionValues = Object.values(regionCounts);
         
-        const totalFilteredUnits = filtered.length;
+        const totalFilteredRegionUnits = filtered.length;
         
         const regionPercentages = regionValues.map(function (count) {
-            return totalFilteredUnits > 0
-                ? (count / totalFilteredUnits) * 100
+            return totalFilteredRegionUnits > 0
+                ? (count / totalFilteredRegionUnits) * 100
                 : 0;
         });
         
