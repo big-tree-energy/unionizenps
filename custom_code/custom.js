@@ -12,6 +12,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const regionalOfficesLayer =
         layer_NPSRegionOffices_3;
 
+    // Update the sidebar when a regional office marker is clicked
+    if (regionalOfficesLayer) {
+    
+        regionalOfficesLayer.eachLayer(function (layer) {
+    
+            layer.on("click", function () {
+                selectRegionalOffice(layer);
+            });
+    
+        });
+    
+    }
+
     if (regionalOfficesList && regionalOfficesLayer) {
 
         const officeFeatures = [];
@@ -42,18 +55,21 @@ document.addEventListener("DOMContentLoaded", function () {
             officeButton.className = "regional-office-item";
             officeButton.textContent = office.name;
 
-            officeButton.addEventListener("click", function () {
+           officeButton.addEventListener("click", function () {
 
                 if (!map.hasLayer(regionalOfficesLayer)) {
                     map.addLayer(regionalOfficesLayer);
                 }
-
+            
+                // Update the Selected Regional Office panel
+                selectRegionalOffice(office.layer);
+            
                 const latlng = office.layer.getLatLng();
-
+            
                 map.setView(latlng, 10);
-
+            
                 office.layer.openPopup();
-
+            
             });
 
             regionalOfficesList.appendChild(officeButton);
@@ -207,6 +223,54 @@ document.addEventListener("DOMContentLoaded", function () {
         // Update map highlighting
         updateDashboard();
     }
+
+    function selectRegionalOffice(layer) {
+
+    selectedUnitLayer = null;
+
+    const p = layer.feature.properties;
+
+    // Change the panel heading
+    selectedPanelTitle.textContent = "Selected Regional Office";
+
+    // Hide NPS-unit-specific fields
+    selectedUnitCodeRow.hidden = true;
+    selectedUnitRegionRow.hidden = true;
+    selectedUnitStatusRow.hidden = true;
+
+    // Show regional office notes
+    selectedUnitNotesRow.hidden = false;
+
+    // Update field labels
+    selectedUnitUnionLabel.textContent = "Union Acronym";
+    selectedUnitLocalLabel.textContent = "Local Number";
+
+    // Populate regional office information
+    selectedUnitName.textContent =
+        p.Name || "Unnamed regional office";
+
+    selectedUnitUnion.textContent =
+        p.Union_Acro || "Unavailable";
+
+    selectedUnitBusCode.textContent =
+        p.Bus_Code || "Unavailable";
+
+    selectedUnitLocalNumber.textContent =
+        p.Local_Num || "Unavailable";
+
+    selectedUnitEmail.textContent =
+        p.Email || "Unavailable";
+
+    selectedUnitNotes.textContent =
+        p.Notes || "Unavailable";
+
+    // Show the information panel
+    selectedUnitEmpty.hidden = true;
+    selectedUnitDetails.hidden = false;
+
+    // Update map highlighting and dashboard
+    updateDashboard();
+}
 
     npsLayer.eachLayer(function (layer) {
 
@@ -1083,6 +1147,16 @@ function updateSuggestions() {
     
         // Clear selected NPS unit
         selectedUnitLayer = null;
+        // Restore the Selected NPS Unit panel
+        selectedPanelTitle.textContent = "Selected NPS Unit";
+        
+        selectedUnitCodeRow.hidden = false;
+        selectedUnitRegionRow.hidden = false;
+        selectedUnitStatusRow.hidden = false;
+        selectedUnitNotesRow.hidden = true;
+        
+        selectedUnitUnionLabel.textContent = "Union Affiliation";
+        selectedUnitLocalLabel.textContent = "Union Local Number";
         // Reset selected unit information panel
         selectedUnitEmpty.hidden = false;
         selectedUnitDetails.hidden = true;
