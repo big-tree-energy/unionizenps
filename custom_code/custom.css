@@ -329,14 +329,21 @@ body {
 
 @media (max-width: 700px) {
 
+    html, body {
+        overflow: hidden;
+    }
+
     #app-shell {
         flex-direction: column-reverse;
+        height: 100vh;
+        height: 100dvh;
     }
 
     #map {
-        flex: 1 1 auto;
+        flex: 1 1 55%;
         width: 100% !important;
-        min-height: 350px;
+        min-height: 250px;
+        height: auto !important;
     }
 
     #nps-sidebar {
@@ -344,13 +351,28 @@ body {
         width: 100%;
         min-width: 0;
         height: 45%;
+        min-height: 250px;
         border-right: none;
         border-top: 1px solid #d8e0df;
+        overflow: hidden;
+    }
+
+    .sidebar-content {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     .chart-container {
         height: 160px;
     }
+
+    input,
+    select,
+    button {
+        font-size: 16px;
+        min-height: 42px;
+    }
+
 }
 
 /* Download CSV button */
