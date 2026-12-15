@@ -1018,5 +1018,66 @@ function updateSuggestions() {
     setTimeout(resizeMap, 300);
     
     window.addEventListener("resize", resizeMap);
+
+    
+    // ------------------------------------------------
+    // DISPLAY LAST DATA UPDATE DATE FROM GITHUB
+    // ------------------------------------------------
+    
+    async function updateDataLastUpdated() {
+    
+        const dateLabel =
+            document.getElementById("data-last-updated");
+    
+        if (!dateLabel) return;
+    
+        const githubURL =
+            "https://api.github.com/repos/big-tree-energy/unionizenps/commits?path=data&per_page=1";
+    
+        try {
+    
+            const response = await fetch(githubURL, {
+                headers: {
+                    "Accept": "application/vnd.github+json"
+                }
+            });
+    
+            if (!response.ok) {
+                throw new Error("GitHub API request failed.");
+            }
+    
+            const commits = await response.json();
+    
+            if (!commits.length) {
+                throw new Error("No data folder commits found.");
+            }
+    
+            const commitDate =
+                commits[0].commit.committer.date ||
+                commits[0].commit.author.date;
+    
+            const formattedDate = new Date(commitDate)
+                .toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric"
+                });
+    
+            dateLabel.textContent =
+                "Data last updated: " + formattedDate;
+    
+        } catch (error) {
+    
+            console.error("Unable to retrieve GitHub data date:", error);
+    
+            dateLabel.textContent =
+                "Data last updated: Unavailable";
+    
+        }
+    
+    }
+    
+    updateDataLastUpdated();
+
     
     });
