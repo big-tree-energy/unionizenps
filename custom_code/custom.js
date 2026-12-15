@@ -497,8 +497,31 @@ document.addEventListener("DOMContentLoaded", function () {
         // Results list
         results.replaceChildren();
 
+        // Sort results based on dropdown selection
+        const sortMode = sortSelect.value;
+        
         filtered.sort(function (a, b) {
+        
+            const regionA =
+                regionNames[a.region] || a.region || "";
+        
+            const regionB =
+                regionNames[b.region] || b.region || "";
+        
+            if (sortMode === "name-desc") {
+                return b.name.localeCompare(a.name);
+            }
+        
+            if (sortMode === "union-asc") {
+                return a.union.localeCompare(b.union);
+            }
+        
+            if (sortMode === "region-asc") {
+                return regionA.localeCompare(regionB);
+            }
+        
             return a.name.localeCompare(b.name);
+        
         });
 
         filtered.forEach(function (u) {
@@ -951,7 +974,8 @@ function updateSuggestions() {
     unionSelect.addEventListener("change", updateDashboard);
     
     regionSelect.addEventListener("change", updateDashboard);
-    
+
+    sortSelect.addEventListener("change", updateDashboard);
     
     // Reset Map Button
     homeButton.addEventListener("click", function () {
