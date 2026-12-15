@@ -1,6 +1,68 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    
+    // ------------------------------------------------
+    // REGIONAL OFFICES LIST
+    // ------------------------------------------------
+
+    const regionalOfficesList =
+        document.getElementById("regional-offices-list");
+
+    const regionalOfficesLayer =
+        layer_NPSRegionOffices_3;
+
+    if (regionalOfficesList && regionalOfficesLayer) {
+
+        const officeFeatures = [];
+
+        regionalOfficesLayer.eachLayer(function (layer) {
+
+            const officeName =
+                layer.feature.properties["Name"];
+
+            if (officeName) {
+                officeFeatures.push({
+                    name: officeName,
+                    layer: layer
+                });
+            }
+
+        });
+
+        officeFeatures.sort(function (a, b) {
+            return a.name.localeCompare(b.name);
+        });
+
+        officeFeatures.forEach(function (office) {
+
+            const officeButton = document.createElement("button");
+
+            officeButton.type = "button";
+            officeButton.className = "regional-office-item";
+            officeButton.textContent = office.name;
+
+            officeButton.addEventListener("click", function () {
+
+                if (!map.hasLayer(regionalOfficesLayer)) {
+                    map.addLayer(regionalOfficesLayer);
+                }
+
+                const latlng = office.layer.getLatLng();
+
+                map.setView(latlng, 10);
+
+                office.layer.openPopup();
+
+            });
+
+            regionalOfficesList.appendChild(officeButton);
+
+        });
+
+    }
+
+
     // ------------------------------------------------
     // 1. CONNECT TO EXISTING QGIS2WEB MAP
     // ------------------------------------------------
