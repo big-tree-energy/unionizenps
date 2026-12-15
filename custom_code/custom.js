@@ -299,7 +299,7 @@ document.addEventListener("DOMContentLoaded", function () {
             layer: layer,
             name: p.UNIT_NAME || "Unnamed unit",
             code: p.UNIT_CODE || "",
-            unitType: p.Unit_Type || "",
+            unitType: p.UNIT_TYPE || "",
             union: p.Union_Acro || "Not Unionized",
             region: matchedRegion,
             busCode: p.Bus_Code || "",
