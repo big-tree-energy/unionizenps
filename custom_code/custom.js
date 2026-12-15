@@ -36,36 +36,44 @@ document.addEventListener("DOMContentLoaded", function () {
             const officeName = p["Name"];
         
             if (officeName) {
-                const cityCoordinates = [
-                    { name: "Seattle", lat: 47.6062, lng: -122.3321 },
-                    { name: "San Francisco", lat: 37.7749, lng: -122.4194 },
-                    { name: "Honolulu", lat: 21.3099, lng: -157.8581 }
-                ];
-                
-                let officeCity = "";
-                
+
+                const officeCities = {
+                    "AKRO": "Anchorage",
+                    "DSC": "Lakewood",
+                    "IMRO": "Lakewood",
+                    "MWRO": "Omaha",
+                    "National Trails Office (IMR)": "Lakewood",
+                    "NCRO": "Washington, DC",
+                    "NERO": "Philadelphia",
+                    "SERO": "Atlanta",
+                    "WASO": "Washington, DC"
+                };
+
+                let officeCity = officeCities[officeName] || "";
+
                 if (officeName === "PWRO") {
-                
+
+                    const cityCoordinates = [
+                        { name: "Seattle", lat: 47.6062, lng: -122.3321 },
+                        { name: "San Francisco", lat: 37.7749, lng: -122.4194 },
+                        { name: "Honolulu", lat: 21.3099, lng: -157.8581 }
+                    ];
+
                     const officeLocation = layer.getLatLng();
-                
-                    const closestCity = cityCoordinates.reduce(function (closest, city) {
-                
-                        const cityLocation = L.latLng(city.lat, city.lng);
-                
-                        if (
-                            !closest ||
-                            officeLocation.distanceTo(cityLocation) <
-                            officeLocation.distanceTo(
+
+                    const closestCity = cityCoordinates.slice(1).reduce(
+                        function (closest, city) {
+
+                            return officeLocation.distanceTo(
+                                L.latLng(city.lat, city.lng)
+                            ) < officeLocation.distanceTo(
                                 L.latLng(closest.lat, closest.lng)
-                            )
-                        ) {
-                            return city;
-                        }
-                
-                        return closest;
-                
-                    }, null);
-                
+                            ) ? city : closest;
+
+                        },
+                        cityCoordinates[0]
+                    );
+
                     officeCity = closestCity.name;
                 }
                 
