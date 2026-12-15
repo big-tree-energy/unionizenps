@@ -30,17 +30,54 @@ document.addEventListener("DOMContentLoaded", function () {
         const officeFeatures = [];
 
         regionalOfficesLayer.eachLayer(function (layer) {
-
-            const officeName =
-                layer.feature.properties["Name"];
-
+        
+            const p = layer.feature.properties;
+        
+            const officeName = p["Name"];
+        
             if (officeName) {
+                const cityCoordinates = [
+                    { name: "Seattle", lat: 47.6062, lng: -122.3321 },
+                    { name: "San Francisco", lat: 37.7749, lng: -122.4194 },
+                    { name: "Honolulu", lat: 21.3099, lng: -157.8581 }
+                ];
+                
+                let officeCity = "";
+                
+                if (officeName === "PWRO") {
+                
+                    const officeLocation = layer.getLatLng();
+                
+                    const closestCity = cityCoordinates.reduce(function (closest, city) {
+                
+                        const cityLocation = L.latLng(city.lat, city.lng);
+                
+                        if (
+                            !closest ||
+                            officeLocation.distanceTo(cityLocation) <
+                            officeLocation.distanceTo(
+                                L.latLng(closest.lat, closest.lng)
+                            )
+                        ) {
+                            return city;
+                        }
+                
+                        return closest;
+                
+                    }, null);
+                
+                    officeCity = closestCity.name;
+                }
+                
                 officeFeatures.push({
                     name: officeName,
+                    city: officeCity,
+                    unionStatus: p.Union_Acro
+                        ? "Unionized"
+                        : "Not Unionized",
                     layer: layer
                 });
-            }
-
+        
         });
 
         officeFeatures.sort(function (a, b) {
@@ -51,9 +88,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const officeButton = document.createElement("button");
 
-            officeButton.type = "button";
-            officeButton.className = "regional-office-item";
-            officeButton.textContent = office.name;
+        officeButton.type = "button";
+        officeButton.className = "regional-office-item";
+        
+        // Office name
+        const nameLine = document.createElement("span");
+        nameLine.className = "regional-office-name";
+        nameLine.textContent = office.name;
+        
+        // City and union status
+        const detailsLine = document.createElement("span");
+        detailsLine.className = "regional-office-details";
+        
+        detailsLine.textContent = [
+            office.city,
+            office.unionStatus
+        ].filter(Boolean).join(" · ");
+        
+        officeButton.appendChild(nameLine);
+        officeButton.appendChild(detailsLine);
 
            officeButton.addEventListener("click", function () {
 
