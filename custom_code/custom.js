@@ -206,25 +206,27 @@ document.addEventListener("DOMContentLoaded", function () {
     // 5. CREATE CHARTS
     // ------------------------------------------------
 
+
     const unionChart = new Chart(
         document.getElementById("union-chart"),
         {
             type: "bar",
-
+    
             data: {
                 labels: [],
                 datasets: [{
-                    label: "NPS Units",
+                    label: "Percentage of NPS Units",
                     data: [],
+                    unitCounts: [],
                     backgroundColor: [],
                     borderRadius: 4
                 }]
             },
-
+    
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-
+    
                 plugins: {
                     legend: {
                         display: false
@@ -232,19 +234,26 @@ document.addEventListener("DOMContentLoaded", function () {
                     tooltip: {
                         callbacks: {
                             label: function(context) {
-                                return " NPS Units: " + context.parsed.y;
+                                const count =
+                                    context.dataset.unitCounts[context.dataIndex];
+    
+                                return " NPS Units: " + count +
+                                    " (" + context.parsed.y.toFixed(1) + "%)";
                             }
                         },
                         padding: 10,
                         displayColors: false
                     }
                 },
-
+    
                 scales: {
                     y: {
                         beginAtZero: true,
+                        max: 100,
                         ticks: {
-                            precision: 0,
+                            callback: function(value) {
+                                return value + "%";
+                            },
                             color: "#637477",
                             font: {
                                 size: 11
@@ -275,20 +284,20 @@ document.addEventListener("DOMContentLoaded", function () {
                         }
                     }
                 },
-
+    
                 onClick: function(event, elements) {
-
+    
                     if (!elements.length) return;
-
+    
                     const index = elements[0].index;
                     const selectedUnion =
                         this.data.labels[index];
-
+    
                     unionSelect.value =
                         unionSelect.value === selectedUnion
                             ? ""
                             : selectedUnion;
-
+    
                     updateDashboard();
                 }
             }
@@ -548,22 +557,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Count units by union
         const unionCounts = {};
-
+        
         filtered.forEach(function (u) {
-
+        
             unionCounts[u.union] =
                 (unionCounts[u.union] || 0) + 1;
-
+        
         });
-
-        unionChart.data.labels =
-            Object.keys(unionCounts);
-
-        unionChart.data.datasets[0].data =
-            Object.values(unionCounts);
-
+        
+        const unionNames = Object.keys(unionCounts);
+        const unionValues = Object.values(unionCounts);
+        
+        const totalFilteredUnits = filtered.length;
+        
+        const unionPercentages = unionValues.map(function (count) {
+            return totalFilteredUnits > 0
+                ? (count / totalFilteredUnits) * 100
+                : 0;
+        });
+        
+        unionChart.data.labels = unionNames;
+        
+        unionChart.data.datasets[0].data = unionPercentages;
+        unionChart.data.datasets[0].unitCounts = unionValues;
+        
         unionChart.data.datasets[0].backgroundColor =
-            Object.keys(unionCounts).map(name => {
+            unionNames.map(name => {
         
                 const baseColor = unionColors[name] || "#999999";
         
@@ -575,7 +594,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     ? baseColor
                     : "#dce5e2";
             });
-
+        
         unionChart.update();
 
         // Count units by region
