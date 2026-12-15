@@ -305,25 +305,26 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
 
-    const regionChart = new Chart(
+   const regionChart = new Chart(
         document.getElementById("region-chart"),
         {
             type: "bar",
-
+    
             data: {
                 labels: [],
                 datasets: [{
-                    label: "NPS Units",
+                    label: "Percentage of NPS Units",
                     data: [],
+                    unitCounts: [],
                     backgroundColor: "#508c87",
                     borderRadius: 4
                 }]
             },
-
+    
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-
+    
                 plugins: {
                     legend: {
                         display: false
@@ -331,19 +332,26 @@ document.addEventListener("DOMContentLoaded", function () {
                     tooltip: {
                         callbacks: {
                             label: function(context) {
-                                return " NPS Units: " + context.parsed.y;
+                                const count =
+                                    context.dataset.unitCounts[context.dataIndex];
+    
+                                return " NPS Units: " + count +
+                                    " (" + context.parsed.y.toFixed(1) + "%)";
                             }
                         },
                         padding: 10,
                         displayColors: false
                     }
                 },
-
+    
                 scales: {
                     y: {
                         beginAtZero: true,
+                        max: 100,
                         ticks: {
-                            precision: 0,
+                            callback: function(value) {
+                                return value + "%";
+                            },
                             color: "#637477",
                             font: {
                                 size: 11
@@ -371,20 +379,20 @@ document.addEventListener("DOMContentLoaded", function () {
                         }
                     }
                 },
-
+    
                 onClick: function(event, elements) {
-
+    
                     if (!elements.length) return;
-
+    
                     const index = elements[0].index;
                     const selectedRegion =
                         this.data.labels[index];
-
+    
                     regionSelect.value =
                         regionSelect.value === selectedRegion
                             ? ""
                             : selectedRegion;
-
+    
                     updateDashboard();
                 }
             }
@@ -612,13 +620,24 @@ document.addEventListener("DOMContentLoaded", function () {
         
         });
         
-        regionChart.data.labels =
-            Object.keys(regionCounts);
-
-        regionChart.data.datasets[0].data =
-            Object.values(regionCounts);
+        const regionNamesList = Object.keys(regionCounts);
+        const regionValues = Object.values(regionCounts);
+        
+        const totalFilteredUnits = filtered.length;
+        
+        const regionPercentages = regionValues.map(function (count) {
+            return totalFilteredUnits > 0
+                ? (count / totalFilteredUnits) * 100
+                : 0;
+        });
+        
+        regionChart.data.labels = regionNamesList;
+        
+        regionChart.data.datasets[0].data = regionPercentages;
+        regionChart.data.datasets[0].unitCounts = regionValues;
+        
         regionChart.data.datasets[0].backgroundColor =
-            Object.keys(regionCounts).map(name => {
+            regionNamesList.map(name => {
         
                 if (!regionSelect.value) {
                     return "#508c87";
@@ -628,10 +647,10 @@ document.addEventListener("DOMContentLoaded", function () {
                     ? "#315e59"
                     : "#dce5e2";
             });
-
+        
         regionChart.update();
-
-    }
+        
+        }
 
     // ------------------------------------------------
     // 8. DOWNLOAD FILTERED RESULTS AS CSV
