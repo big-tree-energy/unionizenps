@@ -399,3 +399,39 @@ body {
 #download-csv:active {
     transform: translateY(0);
 }
+
+
+/* ------------------------------------------------
+   REGIONAL OFFICES LIST
+------------------------------------------------ */
+
+#regional-offices-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.regional-office-item {
+    display: block;
+    width: 100%;
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 14px;
+    color: #193f46;
+    background: #ffffff;
+    border: 1px solid #d8e0df;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.regional-office-item:hover {
+    background: #eaf1ef;
+}
+
+.regional-office-item:focus-visible {
+    outline: 2px solid #193f46;
+    outline-offset: 2px;
+}
+
