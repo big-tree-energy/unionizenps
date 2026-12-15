@@ -120,6 +120,30 @@ document.addEventListener("DOMContentLoaded", function () {
     
     const selectedUnitDetails =
         document.getElementById("selected-unit-details");
+    const selectedPanelTitle =
+        document.getElementById("selected-panel-title");
+    
+    const selectedUnitUnionLabel =
+        document.getElementById("selected-unit-union-label");
+    
+    const selectedUnitLocalLabel =
+        document.getElementById("selected-unit-local-label");
+    
+    const selectedUnitNotes =
+        document.getElementById("selected-unit-notes");
+    
+    const selectedUnitCodeRow =
+        document.getElementById("selected-unit-code-row");
+    
+    const selectedUnitRegionRow =
+        document.getElementById("selected-unit-region-row");
+    
+    const selectedUnitStatusRow =
+        document.getElementById("selected-unit-status-row");
+    
+    const selectedUnitNotesRow =
+        document.getElementById("selected-unit-notes-row");
+    
     const sortSelect = document.getElementById("nps-sort");
 
 
@@ -144,6 +168,17 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!unit) return;
     
         // Populate the information panel
+        // Restore the panel to NPS Unit mode
+        selectedPanelTitle.textContent = "Selected NPS Unit";
+        
+        selectedUnitCodeRow.hidden = false;
+        selectedUnitRegionRow.hidden = false;
+        selectedUnitStatusRow.hidden = false;
+        selectedUnitNotesRow.hidden = true;
+        
+        selectedUnitUnionLabel.textContent = "Union Affiliation";
+        selectedUnitLocalLabel.textContent = "Union Local Number";
+        
         selectedUnitName.textContent = unit.name;
         selectedUnitCode.textContent = unit.code;
         selectedUnitRegion.textContent =
