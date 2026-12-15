@@ -95,6 +95,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const homeButton = document.getElementById("nps-home-button");
     const regionSelect = document.getElementById("nps-region");
     const unionSelect = document.getElementById("nps-union");
+    const unitTypeSelect =
+        document.getElementById("nps-unit-type");
     const results = document.getElementById("nps-results");
     const suggestions =
         document.getElementById("nps-suggestions");
@@ -297,6 +299,7 @@ document.addEventListener("DOMContentLoaded", function () {
             layer: layer,
             name: p.UNIT_NAME || "Unnamed unit",
             code: p.UNIT_CODE || "",
+            unitType: p.Unit_Type || "",
             union: p.Union_Acro || "Not Unionized",
             region: matchedRegion,
             busCode: p.Bus_Code || "",
@@ -351,7 +354,12 @@ document.addEventListener("DOMContentLoaded", function () {
         regionSelect,
         units.map(u => regionNames[u.region] || u.region)
     );
-    
+
+    populateFilter(
+        unitTypeSelect,
+        units.map(u => u.unitType)
+    );
+        
     // ------------------------------------------------
     // 4. UNION COLORS
     // ------------------------------------------------
@@ -574,6 +582,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const query = search.value.toLowerCase().trim();
         const selectedUnion = unionSelect.value;
         const selectedRegion = regionSelect.value;
+        const selectedUnitType = unitTypeSelect.value;
 
         return units.filter(function (u) {
 
@@ -595,6 +604,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 !selectedRegion ||
                 (regionNames[u.region] || u.region) === selectedRegion;
 
+            const unitTypeMatch =
+                !selectedUnitType ||
+                u.unitType === selectedUnitType;
+
             const bounds = u.layer.getBounds();
             
             const extentMatch =
@@ -606,6 +619,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return searchMatch &&
                    unionMatch &&
                    regionMatch &&
+                   unitTypeMatch &&
                    extentMatch;
 
         });
@@ -1028,11 +1042,13 @@ function updateSuggestions() {
         const query = search.value.toLowerCase().trim();
         const selectedUnion = unionSelect.value;
         const selectedRegion = regionSelect.value;
+        const selectedUnitType = unitTypeSelect.value;
 
         const filtersActive =
             query !== "" ||
             selectedUnion !== "" ||
-            selectedRegion !== "";
+            selectedRegion !== "" ||
+            selectedUnitType !== "";
 
         units.forEach(function (u) {
 
@@ -1054,8 +1070,12 @@ function updateSuggestions() {
                 !selectedRegion ||
                 (regionNames[u.region] || u.region) === selectedRegion;
 
+            const unitTypeMatch =
+                !selectedUnitType ||
+                u.unitType === selectedUnitType;
+
             const matches =
-                searchMatch && unionMatch && regionMatch;
+                searchMatch && unionMatch && regionMatch && unitTypeMatch;
 
             // Restore original styling when no filters are active
 
@@ -1140,6 +1160,8 @@ function updateSuggestions() {
     
     regionSelect.addEventListener("change", updateDashboard);
 
+    unitTypeSelect.addEventListener("change", updateDashboard);
+
     sortSelect.addEventListener("change", updateDashboard);
     
     // Reset Map Button
@@ -1148,6 +1170,7 @@ function updateSuggestions() {
         search.value = "";
         unionSelect.value = "";
         regionSelect.value = "";
+        unitTypeSelect.value = "";
     
         // Clear selected NPS unit
         selectedUnitLayer = null;
