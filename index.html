@@ -81,48 +81,53 @@
 								<!-- Selected NPS Unit Information -->
 				<div id="selected-unit-panel" class="selected-unit-panel">
 				
-				    <h3>Selected NPS Unit</h3>
+				    <h3 id="selected-panel-title">Selected NPS Unit</h3>
 				
 				    <p id="selected-unit-empty">
-				        Select an NPS unit on the map or from the search results
-				        to view its information.
+				        Select an NPS unit or regional office on the map
+				        or from the list to view its information.
 				    </p>
 				
 				    <div id="selected-unit-details" hidden>
 				
 				        <h4 id="selected-unit-name"></h4>
 				
-				        <div class="unit-detail">
+				        <div class="unit-detail" id="selected-unit-code-row">
 				            <span>Unit Code</span>
 				            <strong id="selected-unit-code"></strong>
 				        </div>
 				
-				        <div class="unit-detail">
+				        <div class="unit-detail" id="selected-unit-region-row">
 				            <span>NPS Region</span>
 				            <strong id="selected-unit-region"></strong>
 				        </div>
 				
 				        <div class="unit-detail">
-						    <span>Union Affiliation</span>
-						    <strong id="selected-unit-union"></strong>
-						</div>
-						
-						<div class="unit-detail">
-						    <span>Bus Code</span>
-						    <strong id="selected-unit-bus-code"></strong>
-						</div>
-						
-						<div class="unit-detail">
-						    <span>Union Local Number</span>
-						    <strong id="selected-unit-local-number"></strong>
-						</div>
-						
-						<div class="unit-detail">
-						    <span>Union Email</span>
-						    <strong id="selected-unit-email"></strong>
-						</div>
+				            <span id="selected-unit-union-label">Union Affiliation</span>
+				            <strong id="selected-unit-union"></strong>
+				        </div>
 				
 				        <div class="unit-detail">
+				            <span>Bus Code</span>
+				            <strong id="selected-unit-bus-code"></strong>
+				        </div>
+				
+				        <div class="unit-detail">
+				            <span id="selected-unit-local-label">Union Local Number</span>
+				            <strong id="selected-unit-local-number"></strong>
+				        </div>
+				
+				        <div class="unit-detail">
+				            <span>Union Email</span>
+				            <strong id="selected-unit-email"></strong>
+				        </div>
+				
+				        <div class="unit-detail" id="selected-unit-notes-row" hidden>
+				            <span>Notes</span>
+				            <strong id="selected-unit-notes"></strong>
+				        </div>
+				
+				        <div class="unit-detail" id="selected-unit-status-row">
 				            <span>Status</span>
 				            <strong id="selected-unit-status"></strong>
 				        </div>
