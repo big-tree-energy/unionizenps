@@ -77,7 +77,9 @@ document.addEventListener("DOMContentLoaded", function () {
                         : "Not Unionized",
                     layer: layer
                 });
-        
+
+            }
+
         });
 
         officeFeatures.sort(function (a, b) {
