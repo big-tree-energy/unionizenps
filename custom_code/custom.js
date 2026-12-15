@@ -236,7 +236,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Hide NPS-unit-specific fields
     selectedUnitCodeRow.hidden = true;
     selectedUnitRegionRow.hidden = true;
-    selectedUnitStatusRow.hidden = true;
+    selectedUnitStatusRow.hidden = false;
 
     // Show regional office notes
     selectedUnitNotesRow.hidden = false;
@@ -263,6 +263,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     selectedUnitNotes.textContent =
         p.Notes || "Unavailable";
+
+    // Set regional office union status
+    selectedUnitStatus.textContent =
+        p.Union_Acro ? "Unionized" : "Not Unionized";
 
     // Show the information panel
     selectedUnitEmpty.hidden = true;
